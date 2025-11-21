@@ -1,4 +1,4 @@
-package com.example.nesterovhomework.core_loans.data.remote.dto
+package com.example.nesterovhomework.core_loans.data.remote
 
 import kotlinx.serialization.Serializable
 

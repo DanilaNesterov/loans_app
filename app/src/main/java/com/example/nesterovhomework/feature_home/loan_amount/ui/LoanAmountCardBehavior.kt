@@ -5,23 +5,23 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import com.example.nesterovhomework.core_loans.domain.model.LoanRequest
 import com.example.nesterovhomework.core_ui.model.ErrorMessage
-import com.example.nesterovhomework.feature_home.loan_amount.presentation.LoanConditionsEffect
+import com.example.nesterovhomework.feature_home.loan_amount.presentation.LoanAmountEffect
 import kotlinx.coroutines.flow.Flow
 
 @Composable
 fun LoanAmountCardBehavior(
-    effects: Flow<LoanConditionsEffect>,
+    effects: Flow<LoanAmountEffect>,
     onNavigateToCreateLoan: (LoanRequest) -> Unit,
     snackbarHostState: SnackbarHostState
 ) {
     LaunchedEffect(effects) {
         effects.collect { effect ->
             when (effect) {
-                is LoanConditionsEffect.NavigateToCreateLoan -> {
+                is LoanAmountEffect.NavigateToCreateLoan -> {
                     onNavigateToCreateLoan(effect.loanRequest)
                 }
 
-                is LoanConditionsEffect.ShowMessage -> {
+                is LoanAmountEffect.ShowMessage -> {
                     val errorText = when (effect.message) {
                         ErrorMessage.BadRequest -> "Неверный запрос"
                         ErrorMessage.NoInternet -> "Нет соединения с интернетом"

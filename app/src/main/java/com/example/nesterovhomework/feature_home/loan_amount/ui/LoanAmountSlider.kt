@@ -16,21 +16,21 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.example.nesterovhomework.core_loans.domain.model.LoanConditions
 import com.example.nesterovhomework.core_ui.theme.AppTheme
 import com.example.nesterovhomework.core_ui.theme.NesterovHomeworkTheme
-import com.example.nesterovhomework.feature_home.loan_amount.presentation.LoanConditionsEvent
-import com.example.nesterovhomework.feature_home.loan_amount.presentation.LoanConditionsState
+import com.example.nesterovhomework.feature_home.loan_amount.presentation.LoanAmountEvent
+import com.example.nesterovhomework.feature_home.loan_amount.presentation.LoanAmountState
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LoanAmountSlider(
-    state: LoanConditionsState.Content,
-    onEvent: (LoanConditionsEvent) -> Unit,
+    state: LoanAmountState.Content,
+    onEvent: (LoanAmountEvent) -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(modifier = modifier) {
         Slider(
             value = state.amount,
             onValueChange = { newAmount ->
-                onEvent(LoanConditionsEvent.AmountChanged(newAmount))
+                onEvent(LoanAmountEvent.AmountChanged(newAmount))
             },
             valueRange = 0f..state.loanConditions.maxAmount.toFloat(),
             colors = SliderDefaults.colors(
@@ -47,7 +47,7 @@ fun LoanAmountSlider(
 
 @Composable
 fun LoanSliderValueRange(
-    state: LoanConditionsState.Content,
+    state: LoanAmountState.Content,
     modifier: Modifier = Modifier
 ) {
     Column(modifier = modifier) {
@@ -77,7 +77,7 @@ fun LoanSliderValueRange(
 private fun LoanAmountSliderPreview() {
     NesterovHomeworkTheme {
         LoanAmountSlider(
-            state = LoanConditionsState.Content(
+            state = LoanAmountState.Content(
                 amount = 7000f,
                 loanConditions = LoanConditions(
                     maxAmount = 10000L,

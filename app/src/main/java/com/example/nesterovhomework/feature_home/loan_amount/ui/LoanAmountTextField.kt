@@ -27,13 +27,13 @@ import com.example.nesterovhomework.R
 import com.example.nesterovhomework.core_loans.domain.model.LoanConditions
 import com.example.nesterovhomework.core_ui.theme.AppTheme
 import com.example.nesterovhomework.core_ui.theme.NesterovHomeworkTheme
-import com.example.nesterovhomework.feature_home.loan_amount.presentation.LoanConditionsEvent
-import com.example.nesterovhomework.feature_home.loan_amount.presentation.LoanConditionsState
+import com.example.nesterovhomework.feature_home.loan_amount.presentation.LoanAmountEvent
+import com.example.nesterovhomework.feature_home.loan_amount.presentation.LoanAmountState
 
 @Composable
 fun LoanAmountTextField(
-    state: LoanConditionsState.Content,
-    onEvent: (LoanConditionsEvent) -> Unit,
+    state: LoanAmountState.Content,
+    onEvent: (LoanAmountEvent) -> Unit,
     modifier: Modifier = Modifier
 ) {
     Row(
@@ -47,7 +47,7 @@ fun LoanAmountTextField(
                 value = state.editAmount,
                 onValueChange = { input ->
                     val filtered = input.filter { it.isDigit() }.take(6)
-                    onEvent(LoanConditionsEvent.EditAmountChanged(filtered))
+                    onEvent(LoanAmountEvent.EditAmountChanged(filtered))
                 },
                 singleLine = true,
                 textStyle = MaterialTheme.typography.headlineMedium.copy(
@@ -58,7 +58,7 @@ fun LoanAmountTextField(
                     imeAction = ImeAction.Done
                 ),
                 keyboardActions = KeyboardActions(
-                    onDone = { onEvent(LoanConditionsEvent.EditDone) }
+                    onDone = { onEvent(LoanAmountEvent.EditDone) }
                 ),
                 colors = TextFieldDefaults.colors(
                     focusedContainerColor = Color.Transparent,
@@ -90,7 +90,7 @@ fun LoanAmountTextField(
             )
         }
 
-        IconButton(onClick = { onEvent(LoanConditionsEvent.EditClicked) }) {
+        IconButton(onClick = { onEvent(LoanAmountEvent.EditClicked) }) {
             Icon(
                 painter = painterResource(R.drawable.ic_edit),
                 tint = AppTheme.colors.iconSecondary,
@@ -105,7 +105,7 @@ fun LoanAmountTextField(
 private fun LoanAmountInputPreview() {
     NesterovHomeworkTheme {
         LoanAmountTextField(
-            state = LoanConditionsState.Content(
+            state = LoanAmountState.Content(
                 amount = 7000f,
                 loanConditions = LoanConditions(
                     maxAmount = 10000L,

@@ -1,4 +1,4 @@
-package com.example.nesterovhomework.core_loans.data.remote.datasource
+package com.example.nesterovhomework.core_loans.data.remote
 
 import com.example.nesterovhomework.core_loans.domain.model.LoanConditions
 import com.example.nesterovhomework.core_loans.domain.model.LoanRequest
@@ -6,7 +6,6 @@ import com.example.nesterovhomework.core_loans.domain.model.Loan
 import com.example.nesterovhomework.core_loans.data.mapper.LoanConditionsDtoMapper
 import com.example.nesterovhomework.core_loans.data.mapper.LoanDtoMapper
 import com.example.nesterovhomework.core_loans.data.mapper.LoanRequestDtoMapper
-import com.example.nesterovhomework.core_loans.data.remote.api.LoanApiService
 import javax.inject.Inject
 
 interface LoanRemoteDataSource {

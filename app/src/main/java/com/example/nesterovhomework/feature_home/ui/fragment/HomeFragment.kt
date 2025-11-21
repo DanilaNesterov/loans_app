@@ -18,7 +18,7 @@ import com.example.nesterovhomework.core_di.ViewModelFactory
 import com.example.nesterovhomework.core_ui.theme.NesterovHomeworkTheme
 import com.example.nesterovhomework.feature_home.di.HomeComponentProvider
 import com.example.nesterovhomework.feature_home.loan_amount.presentation.LoanAmountViewModel
-import com.example.nesterovhomework.feature_home.loan_amount.presentation.LoanConditionsEvent
+import com.example.nesterovhomework.feature_home.loan_amount.presentation.LoanAmountEvent
 import com.example.nesterovhomework.feature_home.recent_loans.presentation.RecentLoansEvent
 import com.example.nesterovhomework.feature_home.recent_loans.presentation.RecentLoansViewModel
 import com.example.nesterovhomework.feature_home.ui.compose.HomeScreen
@@ -89,7 +89,7 @@ class HomeFragment : Fragment() {
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                loanAmountViewModel.onEvent(LoanConditionsEvent.ScreenFocused)
+                loanAmountViewModel.onEvent(LoanAmountEvent.ScreenFocused)
                 recentLoansViewModel.onEvent(RecentLoansEvent.ScreenFocused)
             }
         }

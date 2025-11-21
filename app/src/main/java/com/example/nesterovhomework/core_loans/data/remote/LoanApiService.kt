@@ -1,8 +1,5 @@
-package com.example.nesterovhomework.core_loans.data.remote.api
+package com.example.nesterovhomework.core_loans.data.remote
 
-import com.example.nesterovhomework.core_loans.data.remote.dto.LoanConditionsDto
-import com.example.nesterovhomework.core_loans.data.remote.dto.LoanDto
-import com.example.nesterovhomework.core_loans.data.remote.dto.LoanRequestDto
 import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.POST

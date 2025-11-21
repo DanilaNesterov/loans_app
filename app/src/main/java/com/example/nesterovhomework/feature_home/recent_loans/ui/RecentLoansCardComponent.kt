@@ -57,11 +57,24 @@ private fun RecentLoansCardContent(
     when (val state = state) {
         is RecentLoansState.Initial -> Unit
         is RecentLoansState.Loading -> LoadingScreen(modifier = modifier.fillMaxWidth())
-        is RecentLoansState.Content -> RecentLoansCard(
-            state = state,
-            onEvent = onEvent,
-            modifier = modifier.fillMaxWidth()
-        )
+        is RecentLoansState.Content -> {
+            Column {
+                Text(
+                    text = "Мои займы",
+                    style = MaterialTheme.typography.headlineMedium,
+                    color = AppTheme.colors.fontPrimary,
+                    modifier = Modifier.padding(top = 24.dp)
+                )
+
+                RecentLoansCard(
+                    state = state,
+                    onEvent = onEvent,
+                    modifier = modifier
+                        .fillMaxWidth()
+                        .padding(top = 16.dp)
+                )
+            }
+        }
     }
 }
 

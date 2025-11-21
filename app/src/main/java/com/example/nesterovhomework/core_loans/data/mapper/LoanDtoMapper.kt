@@ -2,7 +2,7 @@ package com.example.nesterovhomework.core_loans.data.mapper
 
 import com.example.nesterovhomework.core_loans.domain.model.Loan
 import com.example.nesterovhomework.core_loans.domain.model.LoanState
-import com.example.nesterovhomework.core_loans.data.remote.dto.LoanDto
+import com.example.nesterovhomework.core_loans.data.remote.LoanDto
 import javax.inject.Inject
 
 class LoanDtoMapper @Inject constructor() {

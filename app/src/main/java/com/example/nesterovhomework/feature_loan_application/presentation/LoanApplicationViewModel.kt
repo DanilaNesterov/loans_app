@@ -32,6 +32,10 @@ class LoanApplicationViewModel @Inject constructor(
         val error = errorMapper.throwableToErrorMessage(throwable)
         viewModelScope.launch {
             _effects.emit(LoanApplicationEffect.ShowMessage(error))
+            val current = _state.value
+            if (current is LoanApplicationState.Loading) {
+                _state.value = LoanApplicationState.Content(loanRequest)
+            }
         }
     }
 

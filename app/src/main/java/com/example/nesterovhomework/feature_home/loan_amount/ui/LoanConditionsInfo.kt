@@ -7,11 +7,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.example.nesterovhomework.core_ui.theme.AppTheme
-import com.example.nesterovhomework.feature_home.loan_amount.presentation.LoanConditionsState
+import com.example.nesterovhomework.feature_home.loan_amount.presentation.LoanAmountState
 
 @Composable
 fun LoanConditionsInfo(
-    state: LoanConditionsState.Content,
+    state: LoanAmountState.Content,
     modifier: Modifier = Modifier
 ) {
     val loanConditions = state.loanConditions

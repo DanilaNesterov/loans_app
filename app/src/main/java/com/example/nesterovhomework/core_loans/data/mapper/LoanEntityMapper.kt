@@ -32,4 +32,10 @@ class LoanEntityMapper @Inject constructor() {
             date = loan.date,
             state = LoanState.valueOf(loan.state)
         )
+
+    fun toEntities(list: List<Loan>): List<LoanEntity> =
+        list.map { toEntity(it) }
+
+    fun fromEntities(list: List<LoanEntity>): List<Loan> =
+        list.map { fromEntity(it) }
 }

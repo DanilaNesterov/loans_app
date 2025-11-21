@@ -1,5 +1,7 @@
 package com.example.nesterovhomework.core_network.di
 
+import android.content.Context
+import android.net.ConnectivityManager
 import com.example.nesterovhomework.core_network.interceptor.AuthInterceptor
 import com.example.nesterovhomework.core_network.interceptor.ErrorInterceptor
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
@@ -60,4 +62,9 @@ class NetworkModule {
             .addConverterFactory(converterFactory)
             .build()
     }
+
+    @Provides
+    @Singleton
+    fun provideConnectivityManager(context: Context): ConnectivityManager =
+        context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
 }

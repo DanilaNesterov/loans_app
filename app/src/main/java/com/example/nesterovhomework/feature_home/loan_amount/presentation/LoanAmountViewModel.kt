@@ -20,39 +20,43 @@ class LoanAmountViewModel @Inject constructor(
     private val errorMapper: ErrorMapper
 ) : ViewModel() {
 
-    private val _state = MutableStateFlow<LoanConditionsState>(LoanConditionsState.Initial)
-    val state: StateFlow<LoanConditionsState> = _state.asStateFlow()
+    private val _state = MutableStateFlow<LoanAmountState>(LoanAmountState.Initial)
+    val state: StateFlow<LoanAmountState> = _state.asStateFlow()
 
-    private val _effects = MutableSharedFlow<LoanConditionsEffect>()
+    private val _effects = MutableSharedFlow<LoanAmountEffect>()
     val effects = _effects.asSharedFlow()
 
     private val coroutineExceptionHandler = CoroutineExceptionHandler { _, throwable ->
         val error = errorMapper.throwableToErrorMessage(throwable)
         viewModelScope.launch {
-            _effects.emit(LoanConditionsEffect.ShowMessage(error))
+            _effects.emit(LoanAmountEffect.ShowMessage(error))
+            val current = _state.value
+            if (current is LoanAmountState.Loading) {
+                _state.value = LoanAmountState.Initial
+            }
         }
     }
 
-    fun onEvent(event: LoanConditionsEvent) {
+    fun onEvent(event: LoanAmountEvent) {
 
         when (event) {
-            is LoanConditionsEvent.AmountChanged     -> onAmountChanged(event.amount)
+            is LoanAmountEvent.AmountChanged     -> onAmountChanged(event.amount)
 
-            is LoanConditionsEvent.ContinueClicked   -> onContinueClicked()
+            is LoanAmountEvent.ContinueClicked   -> onContinueClicked()
 
-            is LoanConditionsEvent.EditClicked       -> onEditClicked()
+            is LoanAmountEvent.EditClicked       -> onEditClicked()
 
-            is LoanConditionsEvent.EditAmountChanged -> onEditAmountChanged(event.value)
+            is LoanAmountEvent.EditAmountChanged -> onEditAmountChanged(event.value)
 
-            is LoanConditionsEvent.EditDone          -> onEditDone()
+            is LoanAmountEvent.EditDone          -> onEditDone()
 
-            is LoanConditionsEvent.ScreenFocused     -> getLoanConditions()
+            is LoanAmountEvent.ScreenFocused     -> getLoanConditions()
         }
     }
 
     private fun onEditClicked() {
         val currentState = _state.value
-        if (currentState !is LoanConditionsState.Content) return
+        if (currentState !is LoanAmountState.Content) return
 
         _state.value = currentState.copy(
             isEditing = true,
@@ -62,14 +66,14 @@ class LoanAmountViewModel @Inject constructor(
 
     private fun onEditAmountChanged(value: String) {
         val currentState = _state.value
-        if (currentState !is LoanConditionsState.Content) return
+        if (currentState !is LoanAmountState.Content) return
 
         _state.value = currentState.copy(editAmount = value)
     }
 
     private fun onEditDone() {
         val currentState = _state.value
-        if (currentState !is LoanConditionsState.Content) return
+        if (currentState !is LoanAmountState.Content) return
 
         val maxAmount = currentState.loanConditions.maxAmount
         val editAmount = currentState.editAmount.toFloatOrNull() ?: 0f
@@ -87,14 +91,14 @@ class LoanAmountViewModel @Inject constructor(
 
     private fun onAmountChanged(amount: Float) {
         val currentState = _state.value
-        if (currentState !is LoanConditionsState.Content) return
+        if (currentState !is LoanAmountState.Content) return
 
         _state.value = currentState.copy(amount = amount)
     }
 
     private fun onContinueClicked() {
         val currentState = _state.value
-        if (currentState !is LoanConditionsState.Content) return
+        if (currentState !is LoanAmountState.Content) return
 
         val loanRequest = LoanRequest(
             firstName = "",
@@ -105,15 +109,15 @@ class LoanAmountViewModel @Inject constructor(
             period = currentState.loanConditions.period
         )
         viewModelScope.launch(coroutineExceptionHandler) {
-            _effects.emit(LoanConditionsEffect.NavigateToCreateLoan(loanRequest))
+            _effects.emit(LoanAmountEffect.NavigateToCreateLoan(loanRequest))
         }
     }
 
     private fun getLoanConditions() {
         viewModelScope.launch(coroutineExceptionHandler + Dispatchers.IO) {
-            _state.value = LoanConditionsState.Loading
+            _state.value = LoanAmountState.Loading
             val loanConditions = getLoanConditionsUseCase()
-            _state.value = LoanConditionsState.Content(
+            _state.value = LoanAmountState.Content(
                 amount = 1000f,
                 loanConditions = loanConditions
             )

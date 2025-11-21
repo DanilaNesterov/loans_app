@@ -11,6 +11,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -44,6 +45,7 @@ fun HomeScreen(
                 title = "Главная"
             )
         },
+        snackbarHost = { SnackbarHost(snackbarHostState) },
         modifier = modifier
     ) { innerPadding ->
         Column(
@@ -58,25 +60,10 @@ fun HomeScreen(
 
             HomeBanner()
 
-            Text(
-                text = "Сумма займа",
-                style = MaterialTheme.typography.headlineMedium,
-                color = AppTheme.colors.fontPrimary,
-                modifier = Modifier.padding(top = 24.dp)
-            )
-
             LoanAmountCardComponent(
                 viewModel = loanAmountViewModel,
                 onNavigateToCreateLoan = onNavigateToCreateLoan,
                 snackbarHostState = snackbarHostState,
-                modifier = Modifier.padding(top = 16.dp)
-            )
-
-            Text(
-                text = "Мои займы",
-                style = MaterialTheme.typography.headlineMedium,
-                color = AppTheme.colors.fontPrimary,
-                modifier = Modifier.padding(top = 24.dp)
             )
 
             Box(modifier = Modifier.height(260.dp)) {
@@ -85,7 +72,6 @@ fun HomeScreen(
                     onNavigateToLoanHistory = onNavigateToLoanHistory,
                     onNavigateToLoanDetails = onNavigateToLoanDetails,
                     snackbarHostState = snackbarHostState,
-                    modifier = Modifier.padding(top = 16.dp)
                 )
             }
         }

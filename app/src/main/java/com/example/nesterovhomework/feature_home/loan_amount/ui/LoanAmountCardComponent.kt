@@ -22,8 +22,8 @@ import com.example.nesterovhomework.core_ui.compose.LoadingScreen
 import com.example.nesterovhomework.core_ui.theme.AppTheme
 import com.example.nesterovhomework.core_ui.theme.NesterovHomeworkTheme
 import com.example.nesterovhomework.feature_home.loan_amount.presentation.LoanAmountViewModel
-import com.example.nesterovhomework.feature_home.loan_amount.presentation.LoanConditionsEvent
-import com.example.nesterovhomework.feature_home.loan_amount.presentation.LoanConditionsState
+import com.example.nesterovhomework.feature_home.loan_amount.presentation.LoanAmountEvent
+import com.example.nesterovhomework.feature_home.loan_amount.presentation.LoanAmountState
 
 @Composable
 fun LoanAmountCardComponent(
@@ -49,25 +49,36 @@ fun LoanAmountCardComponent(
 
 @Composable
 private fun LoanAmountCardContent(
-    state: LoanConditionsState,
-    onEvent: (LoanConditionsEvent) -> Unit,
+    state: LoanAmountState,
+    onEvent: (LoanAmountEvent) -> Unit,
     modifier: Modifier = Modifier
 ) {
     when (val state = state) {
-        is LoanConditionsState.Initial -> Unit
-        is LoanConditionsState.Loading -> LoadingScreen(modifier = Modifier.fillMaxWidth())
-        is LoanConditionsState.Content -> LoanConditionsCard(
-            state = state,
-            onEvent = onEvent,
-            modifier = modifier
-        )
+        is LoanAmountState.Initial -> Unit
+        is LoanAmountState.Loading -> LoadingScreen(modifier = Modifier.fillMaxWidth())
+        is LoanAmountState.Content -> {
+            Column {
+                Text(
+                    text = "Сумма займа",
+                    style = MaterialTheme.typography.headlineMedium,
+                    color = AppTheme.colors.fontPrimary,
+                    modifier = Modifier.padding(top = 24.dp)
+                )
+
+                LoanConditionsCard(
+                    state = state,
+                    onEvent = onEvent,
+                    modifier = modifier.padding(top = 16.dp)
+                )
+            }
+        }
     }
 }
 
 @Composable
 private fun LoanConditionsCard(
-    state: LoanConditionsState.Content,
-    onEvent: (LoanConditionsEvent) -> Unit,
+    state: LoanAmountState.Content,
+    onEvent: (LoanAmountEvent) -> Unit,
     modifier: Modifier = Modifier
 ) {
     Card(
@@ -97,7 +108,7 @@ private fun LoanConditionsCard(
             )
 
             Button(
-                onClick = { onEvent(LoanConditionsEvent.ContinueClicked) },
+                onClick = { onEvent(LoanAmountEvent.ContinueClicked) },
                 colors = ButtonDefaults.buttonColors(containerColor = AppTheme.colors.primary),
                 shape = MaterialTheme.shapes.medium,
                 modifier = Modifier
@@ -119,7 +130,7 @@ private fun LoanConditionsCard(
 private fun LoanConditionsCardPreview() {
     NesterovHomeworkTheme {
         LoanConditionsCard(
-            state = LoanConditionsState.Content(
+            state = LoanAmountState.Content(
                 amount = 7000f,
                 loanConditions = LoanConditions(
                     maxAmount = 10000L,
