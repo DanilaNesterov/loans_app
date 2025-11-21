@@ -59,7 +59,7 @@
 
         <argument
             android:name="loanRequest"
-            app:argType="com.example.nesterovhomework.core_loans.entity.LoanRequest" />
+            app:argType="com.example.nesterovhomework.core_loans.domain.model.LoanRequest" />
         <action
             android:id="@+id/action_loanApplicationFragment_to_loanRegisteredFragment"
             app:destination="@id/loanRegisteredFragment" />

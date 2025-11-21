@@ -2,8 +2,8 @@ package com.example.nesterovhomework.feature_auth.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.nesterovhomework.core_auth.entity.Auth
-import com.example.nesterovhomework.core_loans.mapper.ErrorMapper
+import com.example.nesterovhomework.core_auth.domain.Auth
+import com.example.nesterovhomework.core_ui.model.ErrorMapper
 import com.example.nesterovhomework.feature_auth.usecase.CheckAuthUseCase
 import com.example.nesterovhomework.feature_auth.usecase.LoginUseCase
 import com.example.nesterovhomework.feature_auth.usecase.RegisterUseCase

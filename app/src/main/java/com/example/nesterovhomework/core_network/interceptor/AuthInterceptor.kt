@@ -1,6 +1,6 @@
 package com.example.nesterovhomework.core_network.interceptor
 
-import com.example.nesterovhomework.core_auth.datasource.TokenDataSource
+import com.example.nesterovhomework.core_auth.data.local.TokenDataSource
 import okhttp3.Interceptor
 import okhttp3.Response
 import javax.inject.Inject

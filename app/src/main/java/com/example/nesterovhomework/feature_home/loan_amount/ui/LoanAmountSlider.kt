@@ -13,7 +13,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import com.example.nesterovhomework.core_loans.entity.LoanConditions
+import com.example.nesterovhomework.core_loans.domain.model.LoanConditions
 import com.example.nesterovhomework.core_ui.theme.AppTheme
 import com.example.nesterovhomework.core_ui.theme.NesterovHomeworkTheme
 import com.example.nesterovhomework.feature_home.loan_amount.presentation.LoanConditionsEvent

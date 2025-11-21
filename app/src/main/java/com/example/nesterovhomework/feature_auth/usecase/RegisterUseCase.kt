@@ -1,7 +1,7 @@
 package com.example.nesterovhomework.feature_auth.usecase
 
-import com.example.nesterovhomework.core_auth.entity.Auth
-import com.example.nesterovhomework.core_auth.repository.AuthRepository
+import com.example.nesterovhomework.core_auth.domain.Auth
+import com.example.nesterovhomework.core_auth.domain.AuthRepository
 import javax.inject.Inject
 
 class RegisterUseCase @Inject constructor(

@@ -3,7 +3,7 @@ package com.example.nesterovhomework.feature_home.loan_amount.ui
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import com.example.nesterovhomework.core_loans.entity.LoanRequest
+import com.example.nesterovhomework.core_loans.domain.model.LoanRequest
 import com.example.nesterovhomework.core_ui.model.ErrorMessage
 import com.example.nesterovhomework.feature_home.loan_amount.presentation.LoanConditionsEffect
 import kotlinx.coroutines.flow.Flow

@@ -2,8 +2,8 @@ package com.example.nesterovhomework.feature_home.loan_amount.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.nesterovhomework.core_loans.entity.LoanRequest
-import com.example.nesterovhomework.core_loans.mapper.ErrorMapper
+import com.example.nesterovhomework.core_loans.domain.model.LoanRequest
+import com.example.nesterovhomework.core_ui.model.ErrorMapper
 import com.example.nesterovhomework.feature_home.usecase.GetLoanConditionsUseCase
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.Dispatchers

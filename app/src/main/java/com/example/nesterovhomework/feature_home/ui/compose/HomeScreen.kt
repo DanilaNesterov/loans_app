@@ -17,7 +17,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.example.nesterovhomework.core_loans.entity.LoanRequest
+import com.example.nesterovhomework.core_loans.domain.model.LoanRequest
 import com.example.nesterovhomework.core_ui.compose.TopBarWithHelp
 import com.example.nesterovhomework.core_ui.theme.AppTheme
 import com.example.nesterovhomework.feature_home.loan_amount.presentation.LoanAmountViewModel

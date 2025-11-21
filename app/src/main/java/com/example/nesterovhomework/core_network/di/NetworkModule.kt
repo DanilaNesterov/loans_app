@@ -1,7 +1,5 @@
 package com.example.nesterovhomework.core_network.di
 
-import com.example.nesterovhomework.core_network.api.AuthApiService
-import com.example.nesterovhomework.core_network.api.LoanApiService
 import com.example.nesterovhomework.core_network.interceptor.AuthInterceptor
 import com.example.nesterovhomework.core_network.interceptor.ErrorInterceptor
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
@@ -62,14 +60,4 @@ class NetworkModule {
             .addConverterFactory(converterFactory)
             .build()
     }
-
-    @Provides
-    @Singleton
-    fun provideAuthApiService(retrofit: Retrofit): AuthApiService =
-        retrofit.create(AuthApiService::class.java)
-
-    @Provides
-    @Singleton
-    fun provideLoanApiService(retrofit: Retrofit): LoanApiService =
-        retrofit.create(LoanApiService::class.java)
 }

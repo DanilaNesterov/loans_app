@@ -13,5 +13,4 @@ sealed interface ErrorMessage {
     data object BadRequest : ErrorMessage
 
     data class Unknown(val message: String?) : ErrorMessage
-
 }

@@ -18,7 +18,6 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -28,13 +27,10 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.example.nesterovhomework.R
 import com.example.nesterovhomework.core_ui.compose.TopBarWithHelp
-import com.example.nesterovhomework.core_ui.model.ErrorMessage
 import com.example.nesterovhomework.core_ui.theme.AppTheme
-import com.example.nesterovhomework.feature_menu.presentation.MenuEffect
 import com.example.nesterovhomework.feature_menu.presentation.MenuEvent
 import com.example.nesterovhomework.feature_menu.presentation.MenuState
 import com.example.nesterovhomework.feature_menu.presentation.MenuViewModel
-import kotlinx.coroutines.flow.Flow
 
 
 @Composable

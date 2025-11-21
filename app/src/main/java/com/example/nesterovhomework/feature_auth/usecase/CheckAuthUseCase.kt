@@ -1,6 +1,6 @@
 package com.example.nesterovhomework.feature_auth.usecase
 
-import com.example.nesterovhomework.core_auth.repository.AuthRepository
+import com.example.nesterovhomework.core_auth.domain.AuthRepository
 import javax.inject.Inject
 
 class CheckAuthUseCase @Inject constructor(

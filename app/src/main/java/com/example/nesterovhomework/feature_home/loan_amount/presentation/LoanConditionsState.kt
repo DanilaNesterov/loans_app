@@ -1,6 +1,6 @@
 package com.example.nesterovhomework.feature_home.loan_amount.presentation
 
-import com.example.nesterovhomework.core_loans.entity.LoanConditions
+import com.example.nesterovhomework.core_loans.domain.model.LoanConditions
 
 sealed interface LoanConditionsState {
 

@@ -4,7 +4,7 @@ import android.app.Application
 import android.content.Context
 import com.example.nesterovhomework.app.di.AppComponent
 import com.example.nesterovhomework.app.di.DaggerAppComponent
-import com.example.nesterovhomework.core_loans.entity.LoanRequest
+import com.example.nesterovhomework.core_loans.domain.model.LoanRequest
 import com.example.nesterovhomework.feature_auth.di.AuthComponent
 import com.example.nesterovhomework.feature_auth.di.AuthComponentProvider
 import com.example.nesterovhomework.feature_home.di.HomeComponent

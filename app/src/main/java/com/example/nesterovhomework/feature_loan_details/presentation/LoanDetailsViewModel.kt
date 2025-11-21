@@ -3,8 +3,8 @@ package com.example.nesterovhomework.feature_loan_details.presentation
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.nesterovhomework.core_di.LoanId
-import com.example.nesterovhomework.core_loans.mapper.ErrorMapper
-import com.example.nesterovhomework.core_loans.mapper.LoanUiMapper
+import com.example.nesterovhomework.core_ui.model.ErrorMapper
+import com.example.nesterovhomework.core_loans.data.mapper.LoanUiMapper
 import com.example.nesterovhomework.feature_loan_details.usecase.GetLoanByIdUseCase
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.Dispatchers

@@ -1,6 +1,6 @@
 package com.example.nesterovhomework.feature_menu.usecase
 
-import com.example.nesterovhomework.core_auth.repository.AuthRepository
+import com.example.nesterovhomework.core_auth.domain.AuthRepository
 import javax.inject.Inject
 
 class LogoutUseCase @Inject constructor(

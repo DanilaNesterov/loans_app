@@ -3,7 +3,7 @@ package com.example.nesterovhomework.feature_menu.presentation
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.nesterovhomework.feature_menu.usecase.LogoutUseCase
-import com.example.nesterovhomework.core_loans.mapper.ErrorMapper
+import com.example.nesterovhomework.core_ui.model.ErrorMapper
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
