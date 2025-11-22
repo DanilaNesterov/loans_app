@@ -2,6 +2,7 @@ package com.example.nesterovhomework.app.di
 
 import android.content.Context
 import com.example.nesterovhomework.app.MainActivity
+import com.example.nesterovhomework.core_navigation.AppRouter
 import com.example.nesterovhomework.feature_auth.di.AuthComponent
 import com.example.nesterovhomework.feature_home.di.HomeComponent
 import com.example.nesterovhomework.feature_loan_application.di.LoanApplicationComponent
@@ -18,6 +19,8 @@ import javax.inject.Singleton
 interface AppComponent {
 
     fun inject(target: MainActivity)
+
+    fun appRouter(): AppRouter
 
     fun getAuthComponent(): AuthComponent.Factory
     fun getOnboardingComponent(): OnboardingComponent.Factory

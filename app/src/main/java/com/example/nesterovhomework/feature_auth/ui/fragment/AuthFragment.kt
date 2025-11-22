@@ -14,9 +14,8 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
-import androidx.navigation.navOptions
-import com.example.nesterovhomework.R
 import com.example.nesterovhomework.core_di.ViewModelFactory
+import com.example.nesterovhomework.core_navigation.AppRouter
 import com.example.nesterovhomework.core_ui.theme.NesterovHomeworkTheme
 import com.example.nesterovhomework.feature_auth.di.AuthComponentProvider
 import com.example.nesterovhomework.feature_auth.presentation.AuthEvent
@@ -29,6 +28,9 @@ class AuthFragment : Fragment() {
 
     @Inject
     lateinit var factory: ViewModelFactory
+
+    @Inject
+    lateinit var router: AppRouter
 
     private val viewModel: AuthViewModel by viewModels { factory }
 
@@ -44,24 +46,17 @@ class AuthFragment : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-
         return ComposeView(requireContext()).apply {
             setContent {
                 val navController = findNavController()
-                val options = navOptions {
-                    popUpTo(R.id.authFragment) { inclusive = true }
-                    launchSingleTop = true
-                }
                 NesterovHomeworkTheme {
                     AuthScreen(
                         viewModel = viewModel,
                         onNavigateToHome = {
-                            val action = AuthFragmentDirections.Companion.actionAuthFragmentToHomeFragment()
-                            navController.navigate(action.actionId, null, options)
+                            router.navigateToHome(navController)
                         },
                         onNavigateToOnboarding = {
-                            val action = AuthFragmentDirections.Companion.actionAuthFragmentToOnboardingFragment()
-                            navController.navigate(action.actionId, null, options)
+                            router.navigateToOnboarding(navController)
                         },
                         modifier = Modifier.Companion.fillMaxSize()
                     )

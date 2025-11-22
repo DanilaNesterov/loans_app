@@ -5,6 +5,8 @@ import android.content.Context
 import com.example.nesterovhomework.app.di.AppComponent
 import com.example.nesterovhomework.app.di.DaggerAppComponent
 import com.example.nesterovhomework.core_loans.domain.model.LoanRequest
+import com.example.nesterovhomework.core_navigation.AppRouter
+import com.example.nesterovhomework.core_navigation.AppRouterProvider
 import com.example.nesterovhomework.feature_auth.di.AuthComponent
 import com.example.nesterovhomework.feature_auth.di.AuthComponentProvider
 import com.example.nesterovhomework.feature_home.di.HomeComponent
@@ -28,7 +30,8 @@ class App :
     LoanApplicationComponentProvider,
     LoanHistoryComponentProvider,
     LoanDetailsComponentProvider,
-    MenuComponentProvider {
+    MenuComponentProvider,
+    AppRouterProvider {
 
     private var _appComponent: AppComponent? = null
     val appComponent: AppComponent
@@ -53,17 +56,20 @@ class App :
     override fun provideHomeComponent(): HomeComponent =
         appComponent.getHomeComponent().create()
 
-    override fun provideLoanApplicationComponent(loanRequest: LoanRequest): LoanApplicationComponent =
+    override fun provideLoanApplicationComponent(loanRequest: LoanRequest?): LoanApplicationComponent =
         appComponent.getLoanApplicationComponent().create(loanRequest)
 
     override fun provideLoanHistoryComponent(): LoanHistoryComponent =
         appComponent.getLoanHistoryComponent().create()
 
-    override fun provideLoanDetailsComponent(id: Long): LoanDetailsComponent =
+    override fun provideLoanDetailsComponent(id: Long?): LoanDetailsComponent =
         appComponent.getLoanDetailsComponent().create(id)
 
     override fun provideMenuComponent(): MenuComponent =
         appComponent.getMenuComponent().create()
+
+    override fun appRouter(): AppRouter = appComponent.appRouter()
+
 }
 
 val Context.appComponent: AppComponent

@@ -12,6 +12,7 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import com.example.nesterovhomework.core_di.ViewModelFactory
+import com.example.nesterovhomework.core_navigation.AppRouter
 import com.example.nesterovhomework.core_ui.theme.NesterovHomeworkTheme
 import com.example.nesterovhomework.feature_menu.presentation.MenuViewModel
 import com.example.nesterovhomework.feature_menu.di.MenuComponentProvider
@@ -22,6 +23,9 @@ class MenuFragment : Fragment() {
 
     @Inject
     lateinit var factory: ViewModelFactory
+
+    @Inject
+    lateinit var router: AppRouter
 
     private val viewModel: MenuViewModel by viewModels { factory }
 
@@ -43,24 +47,13 @@ class MenuFragment : Fragment() {
                 NesterovHomeworkTheme {
                     MenuScreen(
                         viewModel = viewModel,
-                        onNavigateToLoanHistory = {
-                            val action =
-                                MenuFragmentDirections.actionMenuFragmentToLoanHistoryFragment()
-                            navController.navigate(action)
-                        },
+                        onNavigateToLoanHistory = { router.navigateToLoanHistory(navController) },
                         onNavigateToSpecialOffer = { },
                         onNavigateToBankBranch = { },
                         onNavigateToHelp = { },
                         onNavigateToLanguage = { },
-                        onNavigateToAuth = {
-                            val action = MenuFragmentDirections.actionMenuFragmentToAuthFragment()
-                            navController.navigate(action)
-                        },
-                        onNavigateToOnboarding = {
-                            val action =
-                                MenuFragmentDirections.actionMenuFragmentToOnboardingFragment()
-                            navController.navigate(action)
-                        },
+                        onNavigateToAuth = { router.navigateToAuth(navController) },
+                        onNavigateToOnboarding = { router.navigateToOnboarding(navController) },
                         modifier = Modifier.fillMaxSize()
                     )
                 }

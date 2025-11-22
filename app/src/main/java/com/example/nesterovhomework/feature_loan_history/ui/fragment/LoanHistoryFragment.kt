@@ -15,6 +15,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import com.example.nesterovhomework.core_di.ViewModelFactory
+import com.example.nesterovhomework.core_navigation.AppRouter
 import com.example.nesterovhomework.core_ui.theme.NesterovHomeworkTheme
 import com.example.nesterovhomework.feature_loan_history.di.LoanHistoryComponentProvider
 import com.example.nesterovhomework.feature_loan_history.presentation.LoanHistoryEvent
@@ -27,6 +28,9 @@ class LoanHistoryFragment : Fragment() {
 
     @Inject
     lateinit var factory: ViewModelFactory
+
+    @Inject
+    lateinit var router: AppRouter
 
     private val viewModel: LoanHistoryViewModel by viewModels { factory }
 
@@ -48,13 +52,9 @@ class LoanHistoryFragment : Fragment() {
                 NesterovHomeworkTheme {
                     LoanHistoryScreen(
                         viewModel = viewModel,
-                        onNavigateToBack = {
-                            navController.navigateUp()
-                        },
+                        onNavigateToBack = { navController.navigateUp() },
                         onNavigateToLoanDetails = { id ->
-                            val action = LoanHistoryFragmentDirections
-                                .actionLoanHistoryFragmentToLoanDetailsFragment(id)
-                            navController.navigate(action)
+                            router.navigateToLoanDetails(navController, id)
                         },
                         modifier = Modifier.Companion.fillMaxSize()
                     )

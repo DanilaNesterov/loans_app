@@ -15,6 +15,9 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import com.example.nesterovhomework.core_di.ViewModelFactory
+import com.example.nesterovhomework.core_loans.domain.model.LoanRequest
+import com.example.nesterovhomework.core_navigation.AppRouter
+import com.example.nesterovhomework.core_navigation.getLoanRequest
 import com.example.nesterovhomework.core_ui.theme.NesterovHomeworkTheme
 import com.example.nesterovhomework.feature_home.di.HomeComponentProvider
 import com.example.nesterovhomework.feature_home.loan_amount.presentation.LoanAmountViewModel
@@ -30,9 +33,16 @@ class HomeFragment : Fragment() {
     @Inject
     lateinit var factory: ViewModelFactory
 
+    @Inject
+    lateinit var router: AppRouter
+
     private val loanAmountViewModel: LoanAmountViewModel by viewModels { factory }
 
     private val recentLoansViewModel: RecentLoansViewModel by viewModels { factory }
+
+    private val loanRequest: LoanRequest? by lazy {
+        arguments.getLoanRequest()
+    }
 
     override fun onAttach(context: Context) {
         super.onAttach(context)
@@ -48,34 +58,22 @@ class HomeFragment : Fragment() {
     ): View {
         return ComposeView(requireContext()).apply {
             setContent {
+                val navController = findNavController()
                 NesterovHomeworkTheme {
-
-                    val navController = findNavController()
-
                     HomeScreen(
                         loanAmountViewModel = loanAmountViewModel,
                         recentLoansViewModel = recentLoansViewModel,
                         onNavigateToOnboarding = {
-                            val action =
-                                HomeFragmentDirections.actionHomeFragmentToOnboardingFragment()
-                            navController.navigate(action)
+                            router.navigateToOnboarding(navController)
                         },
                         onNavigateToCreateLoan = { loanRequest ->
-                            val action =
-                                HomeFragmentDirections.actionHomeFragmentToLoanApplicationFragment(
-                                    loanRequest = loanRequest
-                                )
-                            navController.navigate(action)
+                            router.navigateToLoanApplication(navController, loanRequest)
                         },
                         onNavigateToLoanHistory = {
-                            val action =
-                                HomeFragmentDirections.actionHomeFragmentToLoanHistoryFragment()
-                            navController.navigate(action)
+                            router.navigateToLoanHistory(navController)
                         },
                         onNavigateToLoanDetails = { id ->
-                            val action =
-                                HomeFragmentDirections.actionHomeFragmentToLoanDetailsFragment(id)
-                            navController.navigate(action)
+                            router.navigateToLoanDetails(navController, id)
                         },
                         modifier = Modifier.fillMaxSize()
                     )

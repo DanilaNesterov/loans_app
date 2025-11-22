@@ -11,6 +11,6 @@ interface LoanApplicationComponent {
 
     @Subcomponent.Factory
     interface Factory {
-        fun create(@BindsInstance loanRequest: LoanRequest): LoanApplicationComponent
+        fun create(@BindsInstance loanRequest: LoanRequest?): LoanApplicationComponent
     }
 }

@@ -8,9 +8,15 @@ import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import com.example.nesterovhomework.R
+import com.example.nesterovhomework.core_navigation.AppRouter
+import com.example.nesterovhomework.core_navigation.AppRouterProvider
 import com.example.nesterovhomework.databinding.FragmentLoanRegisteredBinding
 
 class LoanRegisteredFragment : Fragment() {
+
+    private val router: AppRouter by lazy {
+        (requireActivity().application as AppRouterProvider).appRouter()
+    }
 
     private var _binding: FragmentLoanRegisteredBinding? = null
     private val binding get() = _binding!!
@@ -27,14 +33,17 @@ class LoanRegisteredFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        binding.topBar.navigationIcon = ContextCompat.getDrawable(requireContext(), R.drawable.ic_close)
+        binding.topBar.navigationIcon =
+            ContextCompat.getDrawable(requireContext(), R.drawable.ic_close)
+
+        val navController = findNavController()
 
         binding.topBar.setNavigationOnClickListener {
-            findNavController().navigate(LoanRegisteredFragmentDirections.actionLoanRegisteredFragmentToHomeFragment())
+            router.navigateToHome(navController)
         }
 
         binding.bottomButton.setOnClickListener {
-            findNavController().navigate(LoanRegisteredFragmentDirections.actionLoanRegisteredFragmentToHomeFragment())
+            router.navigateToHome(navController)
         }
     }
 

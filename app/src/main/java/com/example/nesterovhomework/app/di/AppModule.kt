@@ -9,7 +9,8 @@ import dagger.Module
     includes = [
         NetworkModule::class,
         LoanModule::class,
-        AuthModule::class
+        AuthModule::class,
+        NavigationModule::class
     ]
 )
 interface AppModule

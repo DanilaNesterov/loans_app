@@ -161,6 +161,7 @@ private fun LoanApplicationContent(
         }
 
         is LoanApplicationState.Loading -> LoadingScreen(modifier.fillMaxSize())
+        is LoanApplicationState.Initial -> Unit
     }
 }
 
@@ -174,7 +175,6 @@ private fun LoanApplicationInfoText(modifier: Modifier = Modifier) {
         modifier = modifier
     )
 }
-
 
 @Composable
 private fun LoanApplicationTextField(

@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.nesterovhomework.core_di.LoanId
 import com.example.nesterovhomework.core_ui.model.ErrorMapper
 import com.example.nesterovhomework.core_loans.data.mapper.LoanUiMapper
+import com.example.nesterovhomework.core_ui.model.ErrorMessage
 import com.example.nesterovhomework.feature_loan_details.usecase.GetLoanByIdUseCase
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.Dispatchers
@@ -19,7 +20,7 @@ class LoanDetailsViewModel @Inject constructor(
     private val getLoanByIdUseCase: GetLoanByIdUseCase,
     private val loanUiMapper: LoanUiMapper,
     private val errorMapper: ErrorMapper,
-    @LoanId val loanId: Long
+    @LoanId val loanId: Long?
 ) : ViewModel() {
 
     private val _state = MutableStateFlow<LoanDetailsState>(LoanDetailsState.Initial)
@@ -42,6 +43,14 @@ class LoanDetailsViewModel @Inject constructor(
     }
 
     private fun loadLoanDetails() {
+
+        if (loanId == null) {
+            viewModelScope.launch {
+                _effects.emit(LoanDetailsEffect.ShowMessage(ErrorMessage.NotFound))
+            }
+            return
+        }
+
         viewModelScope.launch(coroutineExceptionHandler + Dispatchers.IO) {
 
             _state.value = LoanDetailsState.Loading

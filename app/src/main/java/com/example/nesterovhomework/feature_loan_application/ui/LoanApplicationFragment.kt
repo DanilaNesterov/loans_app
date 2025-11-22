@@ -10,14 +10,19 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
-import androidx.navigation.fragment.navArgs
-import androidx.navigation.navOptions
-import com.example.nesterovhomework.R
 import com.example.nesterovhomework.core_di.ViewModelFactory
+import com.example.nesterovhomework.core_loans.domain.model.LoanRequest
+import com.example.nesterovhomework.core_navigation.AppRouter
+import com.example.nesterovhomework.core_navigation.getLoanRequest
 import com.example.nesterovhomework.core_ui.theme.NesterovHomeworkTheme
 import com.example.nesterovhomework.feature_loan_application.di.LoanApplicationComponentProvider
+import com.example.nesterovhomework.feature_loan_application.presentation.LoanApplicationEvent
 import com.example.nesterovhomework.feature_loan_application.presentation.LoanApplicationViewModel
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 class LoanApplicationFragment : Fragment() {
@@ -25,14 +30,19 @@ class LoanApplicationFragment : Fragment() {
     @Inject
     lateinit var factory: ViewModelFactory
 
+    @Inject
+    lateinit var router: AppRouter
+
     private val viewModel: LoanApplicationViewModel by viewModels { factory }
 
-    private val args: LoanApplicationFragmentArgs by navArgs()
+    private val loanRequest: LoanRequest? by lazy {
+        arguments.getLoanRequest()
+    }
 
     override fun onAttach(context: Context) {
         super.onAttach(context)
         (context.applicationContext as LoanApplicationComponentProvider)
-            .provideLoanApplicationComponent(args.loanRequest)
+            .provideLoanApplicationComponent(loanRequest)
             .inject(this)
     }
 
@@ -41,14 +51,7 @@ class LoanApplicationFragment : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-
         val navController = findNavController()
-
-        val options = navOptions {
-            popUpTo(R.id.loanApplicationFragment) { inclusive = true }
-            launchSingleTop = true
-        }
-
         return ComposeView(requireContext()).apply {
             setContent {
                 NesterovHomeworkTheme {
@@ -58,13 +61,21 @@ class LoanApplicationFragment : Fragment() {
                             navController.navigateUp()
                         },
                         onNavigateToLoanRegistered = {
-                            val action = LoanApplicationFragmentDirections
-                                .actionLoanApplicationFragmentToLoanRegisteredFragment()
-                            navController.navigate(action.actionId, null, options)
+                            router.navigateToLoanRegistered(navController)
                         },
                         modifier = Modifier.Companion.fillMaxSize()
                     )
                 }
+            }
+        }
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.onEvent(LoanApplicationEvent.ScreenFocused)
             }
         }
     }

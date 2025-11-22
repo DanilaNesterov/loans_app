@@ -9,4 +9,6 @@ interface LoanApplicationEvent {
     data class PhoneNumberChanged(val phoneNumber: String): LoanApplicationEvent
 
     data object ApplyLoanClicked : LoanApplicationEvent
+
+    data object ScreenFocused : LoanApplicationEvent
 }

@@ -14,16 +14,15 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
-import androidx.navigation.fragment.navArgs
 import com.example.nesterovhomework.core_di.ViewModelFactory
+import com.example.nesterovhomework.core_navigation.getLoanId
 import com.example.nesterovhomework.core_ui.theme.NesterovHomeworkTheme
-import com.example.nesterovhomework.feature_loan_details.ui.compose.LoanDetailsScreen
 import com.example.nesterovhomework.feature_loan_details.di.LoanDetailsComponentProvider
 import com.example.nesterovhomework.feature_loan_details.presentation.LoanDetailsEvent
 import com.example.nesterovhomework.feature_loan_details.presentation.LoanDetailsViewModel
+import com.example.nesterovhomework.feature_loan_details.ui.compose.LoanDetailsScreen
 import kotlinx.coroutines.launch
 import javax.inject.Inject
-import kotlin.getValue
 
 class LoanDetailsFragment : Fragment() {
 
@@ -32,12 +31,14 @@ class LoanDetailsFragment : Fragment() {
 
     private val viewModel: LoanDetailsViewModel by viewModels { factory }
 
-    private val args: LoanDetailsFragmentArgs by navArgs()
+    private val loanId: Long? by lazy {
+        arguments.getLoanId()
+    }
 
     override fun onAttach(context: Context) {
         super.onAttach(context)
         (context.applicationContext as LoanDetailsComponentProvider)
-            .provideLoanDetailsComponent(args.loanId)
+            .provideLoanDetailsComponent(loanId)
             .inject(this)
     }
 
@@ -52,9 +53,7 @@ class LoanDetailsFragment : Fragment() {
                 NesterovHomeworkTheme {
                     LoanDetailsScreen(
                         viewModel = viewModel,
-                        onNavigateBack = {
-                            navController.navigateUp()
-                        },
+                        onNavigateBack = { navController.navigateUp() },
                         modifier = Modifier.Companion.fillMaxSize()
                     )
                 }

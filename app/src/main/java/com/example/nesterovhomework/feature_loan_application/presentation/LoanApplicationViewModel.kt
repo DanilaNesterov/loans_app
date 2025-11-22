@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.nesterovhomework.core_loans.domain.model.LoanRequest
 import com.example.nesterovhomework.core_ui.model.ErrorMapper
+import com.example.nesterovhomework.core_ui.model.ErrorMessage
 import com.example.nesterovhomework.feature_loan_application.usecase.CreateLoanRequestUseCase
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.Dispatchers
@@ -19,10 +20,10 @@ import javax.inject.Inject
 class LoanApplicationViewModel @Inject constructor(
     private val createLoanRequestUseCase: CreateLoanRequestUseCase,
     private val errorMapper: ErrorMapper,
-    private val loanRequest: LoanRequest
+    private val loanRequest: LoanRequest?
 ) : ViewModel() {
 
-    private val _state = MutableStateFlow<LoanApplicationState>(LoanApplicationState.Content(loanRequest))
+    private val _state = MutableStateFlow<LoanApplicationState>(LoanApplicationState.Initial)
     val state: StateFlow<LoanApplicationState> = _state.asStateFlow()
 
     private val _effects = MutableSharedFlow<LoanApplicationEffect>()
@@ -34,7 +35,9 @@ class LoanApplicationViewModel @Inject constructor(
             _effects.emit(LoanApplicationEffect.ShowMessage(error))
             val current = _state.value
             if (current is LoanApplicationState.Loading) {
-                _state.value = LoanApplicationState.Content(loanRequest)
+                if (loanRequest != null) {
+                    _state.value = LoanApplicationState.Content(loanRequest)
+                }
             }
         }
     }
@@ -48,7 +51,20 @@ class LoanApplicationViewModel @Inject constructor(
             is LoanApplicationEvent.PhoneNumberChanged -> onFormChanged { it.copy(phoneNumber = event.phoneNumber) }
 
             is LoanApplicationEvent.ApplyLoanClicked   -> applyLoanClicked()
+
+            is LoanApplicationEvent.ScreenFocused      -> setContent()
         }
+    }
+
+    private fun setContent() {
+        if (loanRequest == null) {
+            viewModelScope.launch {
+                _effects.emit(LoanApplicationEffect.ShowMessage(ErrorMessage.NotFound))
+            }
+            return
+        }
+
+        _state.value = LoanApplicationState.Content(loanRequest)
     }
 
     private fun onFormChanged(update: (LoanRequest) -> LoanRequest) {

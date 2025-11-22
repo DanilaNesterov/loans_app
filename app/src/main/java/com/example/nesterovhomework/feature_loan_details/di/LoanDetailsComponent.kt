@@ -11,6 +11,6 @@ interface LoanDetailsComponent {
 
     @Subcomponent.Factory
     interface Factory {
-        fun create(@BindsInstance @LoanId id: Long): LoanDetailsComponent
+        fun create(@BindsInstance @LoanId id: Long?): LoanDetailsComponent
     }
 }

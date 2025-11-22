@@ -10,6 +10,7 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import com.example.nesterovhomework.core_di.ViewModelFactory
+import com.example.nesterovhomework.core_navigation.AppRouter
 import com.example.nesterovhomework.core_ui.theme.NesterovHomeworkTheme
 import com.example.nesterovhomework.feature_onboarding.di.OnboardingComponentProvider
 import com.example.nesterovhomework.feature_onboarding.presentation.OnboardingViewModel
@@ -20,6 +21,9 @@ class OnboardingFragment : Fragment() {
 
     @Inject
     lateinit var factory: ViewModelFactory
+
+    @Inject
+    lateinit var router: AppRouter
 
     private val viewModel: OnboardingViewModel by viewModels { factory }
 
@@ -41,8 +45,7 @@ class OnboardingFragment : Fragment() {
                     OnboardingScreen(
                         viewModel = viewModel,
                         onNavigateToHome = {
-                            val action = OnboardingFragmentDirections.actionOnboardingFragmentToHomeFragment()
-                            findNavController().navigate(action)
+                            router.navigateToHome(findNavController())
                         }
                     )
                 }
