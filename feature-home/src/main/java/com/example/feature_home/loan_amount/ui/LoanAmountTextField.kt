@@ -25,7 +25,6 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.core.text.isDigitsOnly
 import com.example.core_loans.domain.model.LoanConditions
 import com.example.core_ui.model.UiText
 import com.example.core_ui.theme.AppTheme
@@ -56,10 +55,8 @@ fun LoanAmountTextField(
         TextField(
             value = state.amount.toString(),
             onValueChange = { newValue ->
-                if (newValue.isDigitsOnly() && newValue.isNotBlank()) {
-                    val newValue = newValue.take(6)
-                    onEvent(LoanAmountEvent.EditAmountChanged(newValue))
-                }
+                val filtered = newValue.filter { it.isDigit() }.take(6)
+                onEvent(LoanAmountEvent.EditAmountChanged(filtered))
             },
             shape = MaterialTheme.shapes.large,
             enabled = state.isEditing,

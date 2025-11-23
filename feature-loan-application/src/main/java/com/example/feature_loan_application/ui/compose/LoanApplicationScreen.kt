@@ -21,11 +21,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.core_ui.compose.LoadingScreen
 import com.example.core_ui.compose.TopBarWithBack
+import com.example.core_ui.model.UiText
 import com.example.core_ui.theme.AppTheme
 import com.example.feature_loan_application.presentation.LoanApplicationEvent
 import com.example.feature_loan_application.presentation.LoanApplicationState
@@ -123,10 +125,15 @@ private fun LoanApplicationContent(
                 LoanApplicationTextField(
                     value = state.loanRequest.firstName,
                     onValueChange = { newValue ->
-                        onEvent(LoanApplicationEvent.FirstNameChanged(newValue))
+                        val filtered = newValue.filter { it.isLetter() }
+                        onEvent(LoanApplicationEvent.FirstNameChanged(filtered))
                     },
                     label = "Имя",
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text),
+                    errorText = state.firstNameError,
+                    keyboardOptions = KeyboardOptions(
+                        keyboardType = KeyboardType.Text,
+                        imeAction = ImeAction.Next
+                    ),
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(top = 8.dp)
@@ -135,10 +142,15 @@ private fun LoanApplicationContent(
                 LoanApplicationTextField(
                     value = state.loanRequest.lastName,
                     onValueChange = { newValue ->
-                        onEvent(LoanApplicationEvent.LastNameChanged(newValue))
+                        val filtered = newValue.filter { it.isLetter() }
+                        onEvent(LoanApplicationEvent.LastNameChanged(filtered))
                     },
                     label = "Фамилия",
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text),
+                    keyboardOptions = KeyboardOptions(
+                        keyboardType = KeyboardType.Text,
+                        imeAction = ImeAction.Next
+                    ),
+                    errorText = state.lastNameError,
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(top = 8.dp)
@@ -147,10 +159,15 @@ private fun LoanApplicationContent(
                 LoanApplicationTextField(
                     value = state.loanRequest.phoneNumber,
                     onValueChange = { newValue ->
-                        onEvent(LoanApplicationEvent.PhoneNumberChanged(newValue))
+                        val filtered = newValue.filter { it.isDigit() }.take(11)
+                        onEvent(LoanApplicationEvent.PhoneNumberChanged(filtered))
                     },
+                    errorText = state.phoneNumberError,
                     label = "Телефон",
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
+                    keyboardOptions = KeyboardOptions(
+                        keyboardType = KeyboardType.Phone,
+                        imeAction = ImeAction.Done
+                    ),
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(top = 8.dp)
@@ -180,6 +197,7 @@ private fun LoanApplicationInfoText(modifier: Modifier = Modifier) {
 private fun LoanApplicationTextField(
     value: String,
     label: String,
+    errorText: UiText?,
     onValueChange: (String) -> Unit,
     keyboardOptions: KeyboardOptions,
     modifier: Modifier = Modifier
@@ -188,6 +206,15 @@ private fun LoanApplicationTextField(
         value = value,
         onValueChange = { newValue ->
             onValueChange(newValue)
+        },
+        supportingText = {
+            if (errorText != null) {
+                Text(
+                    text = errorText.asString(),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = AppTheme.colors.error
+                )
+            }
         },
         shape = MaterialTheme.shapes.medium,
         label = {

@@ -28,15 +28,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.core_ui.model.UiText
 import com.example.core_ui.theme.AppTheme
-import com.example.core_ui.theme.NesterovHomeworkTheme
 import com.example.feature_auth.presentation.AuthEvent
 import com.example.feature_auth.presentation.AuthMode
 import com.example.feature_auth.presentation.AuthState
@@ -184,6 +183,10 @@ private fun LoginForm(
             visible = passwordVisible,
             onVisibilityChange = onPasswordVisibilityChange,
             label = "Пароль",
+            keyboardOptions = KeyboardOptions(
+                keyboardType = KeyboardType.Password,
+                imeAction = ImeAction.Done
+            ),
             errorText = passwordError
         )
 
@@ -234,6 +237,10 @@ private fun RegisterForm(
             visible = passwordVisible,
             onVisibilityChange = onPasswordVisibilityChange,
             label = "Пароль",
+            keyboardOptions = KeyboardOptions(
+                keyboardType = KeyboardType.Password,
+                imeAction = ImeAction.Next
+            ),
             errorText = passwordError
         )
 
@@ -245,6 +252,10 @@ private fun RegisterForm(
             visible = passwordVisible,
             onVisibilityChange = onPasswordVisibilityChange,
             label = "Повторите пароль",
+            keyboardOptions = KeyboardOptions(
+                keyboardType = KeyboardType.Password,
+                imeAction = ImeAction.Done
+            ),
             errorText = confirmPasswordError
         )
 
@@ -285,6 +296,10 @@ private fun LoginField(
                 )
             }
         },
+        keyboardOptions = KeyboardOptions(
+            keyboardType = KeyboardType.Password,
+            imeAction = ImeAction.Next
+        ),
         colors = OutlinedTextFieldDefaults.colors(
             focusedBorderColor = AppTheme.colors.borderPrimary,
             cursorColor = AppTheme.colors.fontPrimary,
@@ -329,6 +344,7 @@ private fun PasswordField(
     visible: Boolean,
     onVisibilityChange: (Boolean) -> Unit,
     label: String,
+    keyboardOptions: KeyboardOptions,
     errorText: UiText?,
     modifier: Modifier = Modifier
 ) {

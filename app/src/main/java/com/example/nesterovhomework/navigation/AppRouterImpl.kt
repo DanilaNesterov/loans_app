@@ -12,21 +12,15 @@ import com.example.nesterovhomework.R
 class AppRouterImpl : AppRouter {
 
     override fun navigateToHome(navController: NavController) {
-        val navOptions = navOptions {
-            launchSingleTop = true
-            popUpTo(navController.currentDestination!!.id) {
-                inclusive = true
-            }
-        }
-        navController.navigate(R.id.homeFragment, null, navOptions)
+        navController.navigateWithClearStack(R.id.homeFragment)
     }
 
     override fun navigateToMenu(navController: NavController) {
-        navController.navigate(R.id.menuFragment, null)
+        navController.navigateWithClearStack(R.id.menuFragment)
     }
 
     override fun navigateToOnboarding(navController: NavController) {
-        navController.navigate(R.id.onboardingFragment)
+        navController.navigateWithClearStack(R.id.onboardingFragment)
     }
 
     override fun navigateToLoanApplication(navController: NavController, loanRequest: LoanRequest) {
@@ -48,16 +42,20 @@ class AppRouterImpl : AppRouter {
     }
 
     override fun navigateToLoanRegistered(navController: NavController) {
-        val navOptions = navOptions {
-            launchSingleTop = true
-            popUpTo(navController.currentDestination!!.id) {
-                inclusive = true
-            }
-        }
-        navController.navigate(R.id.loanRegisteredFragment, null, navOptions)
+        navController.navigateWithClearStack(R.id.loanRegisteredFragment)
     }
 
     override fun navigateToAuth(navController: NavController) {
-        navController.navigate(R.id.authFragment, null)
+        navController.navigateWithClearStack(R.id.authFragment)
     }
+}
+
+private fun NavController.navigateWithClearStack(destinationId: Int) {
+    val navOptions = navOptions {
+        launchSingleTop = true
+        popUpTo(currentDestination!!.id) {
+            inclusive = true
+        }
+    }
+    navigate(destinationId, null, navOptions)
 }
