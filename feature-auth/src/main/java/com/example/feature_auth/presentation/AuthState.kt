@@ -1,5 +1,7 @@
 package com.example.feature_auth.presentation
 
+import com.example.core_ui.model.UiText
+
 sealed interface AuthState {
 
     object Initial : AuthState
@@ -9,11 +11,11 @@ sealed interface AuthState {
     data class Content(
         val mode: AuthMode = AuthMode.LOGIN,
         val username: String = "",
-        val usernameError: String? = null,
+        val usernameError: UiText? = null,
         val password: String = "",
-        val passwordError: String? = null,
+        val passwordError: UiText? = null,
         val confirmPassword: String = "",
-        val confirmPasswordError: String? = null,
+        val confirmPasswordError: UiText? = null,
         val passwordVisible: Boolean = false,
         val isSubmitting: Boolean = false,
         val isAuthenticated: Boolean = false

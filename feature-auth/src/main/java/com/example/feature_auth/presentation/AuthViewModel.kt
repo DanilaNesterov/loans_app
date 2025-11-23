@@ -7,6 +7,9 @@ import com.example.core_ui.model.ErrorMapper
 import com.example.feature_auth.usecase.CheckAuthUseCase
 import com.example.feature_auth.usecase.LoginUseCase
 import com.example.feature_auth.usecase.RegisterUseCase
+import com.example.feature_auth.usecase.ValidateConfirmPasswordUseCase
+import com.example.feature_auth.usecase.ValidatePasswordUseCase
+import com.example.feature_auth.usecase.ValidateUsernameUseCase
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -22,6 +25,9 @@ class AuthViewModel @Inject constructor(
     private val loginUseCase: LoginUseCase,
     private val registerUseCase: RegisterUseCase,
     private val checkAuthUseCase: CheckAuthUseCase,
+    private val validateUsernameUseCase: ValidateUsernameUseCase,
+    private val validatePasswordUseCase: ValidatePasswordUseCase,
+    private val validateConfirmPasswordUseCase: ValidateConfirmPasswordUseCase,
     private val errorMapper: ErrorMapper
 ) : ViewModel() {
 
@@ -66,21 +72,21 @@ class AuthViewModel @Inject constructor(
 
     fun onEvent(event: AuthEvent) {
         when (event) {
-            is AuthEvent.UsernameChanged           -> onFormChanged { it.copy(username = event.username) }
+            is AuthEvent.UsernameChanged -> onFormChanged { it.copy(username = event.username) }
 
-            is AuthEvent.PasswordChanged           -> onFormChanged { it.copy(password = event.password) }
+            is AuthEvent.PasswordChanged -> onFormChanged { it.copy(password = event.password) }
 
-            is AuthEvent.ConfirmPasswordChanged    -> onFormChanged { it.copy(confirmPassword = event.confirmPassword) }
+            is AuthEvent.ConfirmPasswordChanged -> onFormChanged { it.copy(confirmPassword = event.confirmPassword) }
 
             is AuthEvent.PasswordVisibilityChanged -> onFormChanged { it.copy(passwordVisible = event.visible) }
 
-            is AuthEvent.ModeChanged               -> onModeChanged(event.mode)
+            is AuthEvent.ModeChanged -> onModeChanged(event.mode)
 
-            is AuthEvent.LoginClicked              -> onLoginClicked()
+            is AuthEvent.LoginClicked -> onLoginClicked()
 
-            is AuthEvent.RegisterClicked           -> onRegisteredClicked()
+            is AuthEvent.RegisterClicked -> onRegisteredClicked()
 
-            is AuthEvent.ScreenFocused             -> checkAuthorization()
+            is AuthEvent.ScreenFocused -> checkAuthorization()
         }
     }
 
@@ -92,37 +98,76 @@ class AuthViewModel @Inject constructor(
     }
 
     private fun onModeChanged(mode: AuthMode) {
-        val current = _state.value
-        if (current !is AuthState.Content) return
+        val currentState = _state.value
+        if (currentState !is AuthState.Content) return
 
-        _state.value = current.copy(
+        _state.value = currentState.copy(
             mode = mode,
             username = "",
             password = "",
-            confirmPassword = ""
+            confirmPassword = "",
+            usernameError = null,
+            passwordError = null,
+            confirmPasswordError = null
         )
     }
 
     private fun onRegisteredClicked() {
-        val current = _state.value
-        if (current !is AuthState.Content) return
+        val currentState = _state.value
+        if (currentState !is AuthState.Content) return
+
+        val usernameResult = validateUsernameUseCase(currentState.username)
+        val passwordResult = validatePasswordUseCase(currentState.password)
+        val confirmPasswordResult = validateConfirmPasswordUseCase(
+            password = currentState.password,
+            confirmPassword = currentState.confirmPassword
+        )
+
+        val hasError = listOf(
+            usernameResult,
+            passwordResult,
+            confirmPasswordResult
+        ).any { !it.successful}
+
+        _state.value = currentState.copy(
+            usernameError = usernameResult.errorMessage,
+            passwordError = passwordResult.errorMessage,
+            confirmPasswordError = confirmPasswordResult.errorMessage
+        )
+
+        if (hasError) return
 
         viewModelScope.launch(coroutineExceptionHandler + Dispatchers.IO) {
-            _state.value = current.copy(isSubmitting = true)
-            registerUseCase(Auth(current.username, current.password))
-            _state.value = current.copy(isSubmitting = false)
+            _state.value = currentState.copy(isSubmitting = true)
+            registerUseCase(Auth(currentState.username, currentState.password))
+            _state.value = currentState.copy(isSubmitting = false)
             _effects.emit(AuthEffect.NavigateToOnboarding)
         }
     }
 
     private fun onLoginClicked() {
-        val current = _state.value
-        if (current !is AuthState.Content) return
+        val currentState = _state.value
+        if (currentState !is AuthState.Content) return
+
+        val usernameResult = validateUsernameUseCase(currentState.username)
+        val passwordResult = validatePasswordUseCase(currentState.password)
+
+        val hasError = listOf(
+            usernameResult,
+            passwordResult,
+        ).any { !it.successful}
+
+        _state.value = currentState.copy(
+            usernameError = usernameResult.errorMessage,
+            passwordError = passwordResult.errorMessage,
+        )
+
+        if (hasError) return
 
         viewModelScope.launch(coroutineExceptionHandler + Dispatchers.IO) {
-            _state.value = current.copy(isSubmitting = true)
-            loginUseCase(Auth(current.username, current.password))
-            _state.value = current.copy(isSubmitting = false)
+            _state.value = currentState.copy(isSubmitting = true)
+            loginUseCase(Auth(currentState.username, currentState.password))
+            _state.value = currentState.copy(isSubmitting = false)
             _effects.emit(AuthEffect.NavigateToHome)
         }
     }

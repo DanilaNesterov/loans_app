@@ -34,6 +34,7 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.core_ui.model.UiText
 import com.example.core_ui.theme.AppTheme
 import com.example.core_ui.theme.NesterovHomeworkTheme
 import com.example.feature_auth.presentation.AuthEvent
@@ -66,7 +67,10 @@ fun AuthForm(
                 onUsernameChanged = { onEvent(AuthEvent.UsernameChanged(it)) },
                 onPasswordChanged = { onEvent(AuthEvent.PasswordChanged(it)) },
                 onPasswordVisibilityChange = { onEvent(AuthEvent.PasswordVisibilityChanged(it)) },
-                onLoginClick = { onEvent(AuthEvent.LoginClicked) }
+                onLoginClick = { onEvent(AuthEvent.LoginClicked) },
+                usernameError = state.usernameError,
+                passwordError = state.passwordError,
+                submitIsEnabled = !state.isSubmitting
             )
 
             AuthMode.REGISTER -> RegisterForm(
@@ -78,7 +82,11 @@ fun AuthForm(
                 onPasswordChanged = { onEvent(AuthEvent.PasswordChanged(it)) },
                 onConfirmPasswordChanged = { onEvent(AuthEvent.ConfirmPasswordChanged(it)) },
                 onPasswordVisibilityChange = { onEvent(AuthEvent.PasswordVisibilityChanged(it)) },
-                onRegisterClick = { onEvent(AuthEvent.RegisterClicked) }
+                onRegisterClick = { onEvent(AuthEvent.RegisterClicked) },
+                submitIsEnabled = !state.isSubmitting,
+                usernameError = state.usernameError,
+                passwordError = state.passwordError,
+                confirmPasswordError = state.confirmPasswordError
             )
         }
     }
@@ -147,6 +155,9 @@ private fun LoginForm(
     username: String,
     password: String,
     passwordVisible: Boolean,
+    usernameError: UiText?,
+    passwordError: UiText?,
+    submitIsEnabled: Boolean,
     onUsernameChanged: (String) -> Unit,
     onPasswordChanged: (String) -> Unit,
     onPasswordVisibilityChange: (Boolean) -> Unit,
@@ -162,6 +173,7 @@ private fun LoginForm(
         LoginField(
             value = username,
             onValueChange = onUsernameChanged,
+            errorText = usernameError
         )
 
         Spacer(Modifier.height(12.dp))
@@ -171,14 +183,16 @@ private fun LoginForm(
             onValueChange = onPasswordChanged,
             visible = passwordVisible,
             onVisibilityChange = onPasswordVisibilityChange,
-            label = "Пароль"
+            label = "Пароль",
+            errorText = passwordError
         )
 
         Spacer(Modifier.height(12.dp))
 
-        FormButton(
+        SubmitButton(
             text = "Войти",
             onClick = onLoginClick,
+            isEnabled = submitIsEnabled
         )
     }
 }
@@ -189,6 +203,10 @@ private fun RegisterForm(
     password: String,
     confirmPassword: String,
     passwordVisible: Boolean,
+    submitIsEnabled: Boolean,
+    usernameError: UiText?,
+    passwordError: UiText?,
+    confirmPasswordError: UiText?,
     onUsernameChanged: (String) -> Unit,
     onPasswordChanged: (String) -> Unit,
     onConfirmPasswordChanged: (String) -> Unit,
@@ -205,6 +223,7 @@ private fun RegisterForm(
         LoginField(
             value = username,
             onValueChange = onUsernameChanged,
+            errorText = usernameError
         )
 
         Spacer(Modifier.height(12.dp))
@@ -214,7 +233,8 @@ private fun RegisterForm(
             onValueChange = onPasswordChanged,
             visible = passwordVisible,
             onVisibilityChange = onPasswordVisibilityChange,
-            label = "Пароль"
+            label = "Пароль",
+            errorText = passwordError
         )
 
         Spacer(Modifier.height(12.dp))
@@ -224,13 +244,15 @@ private fun RegisterForm(
             onValueChange = onConfirmPasswordChanged,
             visible = passwordVisible,
             onVisibilityChange = onPasswordVisibilityChange,
-            label = "Повторите пароль"
+            label = "Повторите пароль",
+            errorText = confirmPasswordError
         )
 
         Spacer(Modifier.height(12.dp))
 
-        FormButton(
+        SubmitButton(
             text = "Зарегистрироваться",
+            isEnabled = submitIsEnabled,
             onClick = onRegisterClick,
         )
     }
@@ -239,6 +261,7 @@ private fun RegisterForm(
 @Composable
 private fun LoginField(
     value: String,
+    errorText: UiText?,
     onValueChange: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -252,6 +275,15 @@ private fun LoginField(
                 style = MaterialTheme.typography.bodyMedium,
                 color = AppTheme.colors.fontPrimary
             )
+        },
+        supportingText = {
+            if (errorText != null) {
+                Text(
+                    text = errorText.asString(),
+                    color = AppTheme.colors.error,
+                    style = MaterialTheme.typography.labelSmall
+                )
+            }
         },
         colors = OutlinedTextFieldDefaults.colors(
             focusedBorderColor = AppTheme.colors.borderPrimary,
@@ -267,18 +299,20 @@ private fun LoginField(
 }
 
 @Composable
-private fun FormButton(
+private fun SubmitButton(
     text: String,
+    isEnabled: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Button(
         onClick = onClick,
-        modifier = modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.medium,
+        enabled = isEnabled,
         colors = ButtonDefaults.buttonColors(
             containerColor = AppTheme.colors.primary
-        )
+        ),
+        modifier = modifier.fillMaxWidth(),
     ) {
         Text(
             text = text,
@@ -295,11 +329,21 @@ private fun PasswordField(
     visible: Boolean,
     onVisibilityChange: (Boolean) -> Unit,
     label: String,
+    errorText: UiText?,
     modifier: Modifier = Modifier
 ) {
     OutlinedTextField(
         value = value,
         onValueChange = onValueChange,
+        supportingText = {
+            if (errorText != null) {
+                Text(
+                    text = errorText.asString(),
+                    color = AppTheme.colors.error,
+                    style = MaterialTheme.typography.labelSmall
+                )
+            }
+        },
         shape = MaterialTheme.shapes.medium,
         label = {
             Text(
@@ -316,7 +360,6 @@ private fun PasswordField(
                 backgroundColor = AppTheme.colors.fontPrimary,
             )
         ),
-        modifier = modifier.fillMaxWidth(),
         singleLine = true,
         visualTransformation = if (visible) {
             VisualTransformation.None
@@ -336,24 +379,7 @@ private fun PasswordField(
                     contentDescription = null
                 )
             }
-        }
+        },
+        modifier = modifier.fillMaxWidth(),
     )
-}
-
-@Composable
-@Preview(showBackground = true)
-private fun RegisterFormPreview() {
-    NesterovHomeworkTheme {
-        RegisterForm(
-            username = "",
-            password = "",
-            confirmPassword = "",
-            onUsernameChanged = { },
-            onPasswordChanged = { },
-            onConfirmPasswordChanged = { },
-            onRegisterClick = { },
-            passwordVisible = true,
-            onPasswordVisibilityChange = { },
-        )
-    }
 }
