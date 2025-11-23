@@ -7,7 +7,6 @@ import javax.inject.Inject
 
 class ValidateConfirmPasswordUseCase @Inject constructor() {
     operator fun invoke(password: String, confirmPassword: String): ValidationResult {
-
         if (password != confirmPassword) {
             return ValidationResult(
                 successful = false,
@@ -15,7 +14,6 @@ class ValidateConfirmPasswordUseCase @Inject constructor() {
                     R.string.confirm_password_text_field_error_dont_match)
             )
         }
-
         return ValidationResult(successful = true)
     }
 }

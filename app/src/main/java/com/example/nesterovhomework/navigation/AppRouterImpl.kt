@@ -14,17 +14,15 @@ class AppRouterImpl : AppRouter {
     override fun navigateToHome(navController: NavController) {
         val navOptions = navOptions {
             launchSingleTop = true
-            popUpTo(navController.graph.startDestinationId) { inclusive = true }
+            popUpTo(navController.currentDestination!!.id) {
+                inclusive = true
+            }
         }
         navController.navigate(R.id.homeFragment, null, navOptions)
     }
 
     override fun navigateToMenu(navController: NavController) {
-        val navOptions = navOptions {
-            launchSingleTop = true
-            popUpTo(navController.graph.startDestinationId) { inclusive = true }
-        }
-        navController.navigate(R.id.menuFragment, null, navOptions)
+        navController.navigate(R.id.menuFragment, null)
     }
 
     override fun navigateToOnboarding(navController: NavController) {
@@ -32,16 +30,16 @@ class AppRouterImpl : AppRouter {
     }
 
     override fun navigateToLoanApplication(navController: NavController, loanRequest: LoanRequest) {
-        val bundle = Bundle().apply { putLoanRequest(loanRequest) }
-        val navOptions = navOptions {
-            launchSingleTop = true
-            popUpTo(R.id.homeFragment) { inclusive = false }
+        val bundle = Bundle().apply {
+            putLoanRequest(loanRequest)
         }
-        navController.navigate(R.id.loanApplicationFragment, bundle, navOptions)
+        navController.navigate(R.id.loanApplicationFragment, bundle)
     }
 
     override fun navigateToLoanDetails(navController: NavController, loanId: Long) {
-        val bundle = Bundle().apply { putLoanId(loanId) }
+        val bundle = Bundle().apply {
+            putLoanId(loanId)
+        }
         navController.navigate(R.id.loanDetailsFragment, bundle)
     }
 
@@ -52,16 +50,14 @@ class AppRouterImpl : AppRouter {
     override fun navigateToLoanRegistered(navController: NavController) {
         val navOptions = navOptions {
             launchSingleTop = true
-            popUpTo(R.id.homeFragment) { inclusive = false }
+            popUpTo(navController.currentDestination!!.id) {
+                inclusive = true
+            }
         }
         navController.navigate(R.id.loanRegisteredFragment, null, navOptions)
     }
 
     override fun navigateToAuth(navController: NavController) {
-        val navOptions = navOptions {
-            launchSingleTop = true
-            popUpTo(navController.graph.startDestinationId) { inclusive = true }
-        }
-        navController.navigate(R.id.authFragment, null, navOptions)
+        navController.navigate(R.id.authFragment, null)
     }
 }

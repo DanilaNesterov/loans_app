@@ -10,7 +10,6 @@ class ValidatePasswordUseCase @Inject constructor() {
     private val passwordRegex = Regex("^[a-zA-Z0-9]+$")
 
     operator fun invoke(password: String): ValidationResult {
-
         if (password.isBlank()) {
             return ValidationResult(
                 successful = false,
@@ -43,7 +42,6 @@ class ValidatePasswordUseCase @Inject constructor() {
                 )
             )
         }
-
         return ValidationResult(successful = true)
     }
 

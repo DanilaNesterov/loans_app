@@ -1,11 +1,11 @@
 package com.example.feature_home.loan_amount.presentation
 
-import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.core_loans.domain.model.LoanRequest
 import com.example.core_ui.model.ErrorMapper
 import com.example.feature_home.usecase.GetLoanConditionsUseCase
+import com.example.feature_home.usecase.ValidateLoanAmountUseCase
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -18,6 +18,7 @@ import javax.inject.Inject
 
 class LoanAmountViewModel @Inject constructor(
     private val getLoanConditionsUseCase: GetLoanConditionsUseCase,
+    private val validateLoanAmountUseCase: ValidateLoanAmountUseCase,
     private val errorMapper: ErrorMapper
 ) : ViewModel() {
 
@@ -29,8 +30,6 @@ class LoanAmountViewModel @Inject constructor(
 
     private val coroutineExceptionHandler = CoroutineExceptionHandler { _, throwable ->
         val error = errorMapper.throwableToErrorMessage(throwable)
-        Log.w("LoanAmountViewModel", "Mapped error: $error")
-
         viewModelScope.launch {
             _effects.emit(LoanAmountEffect.ShowMessage(error))
             val current = _state.value
@@ -63,7 +62,7 @@ class LoanAmountViewModel @Inject constructor(
 
         _state.value = currentState.copy(
             isEditing = true,
-            editAmount = currentState.amount.toInt().toString()
+            amountError = null,
         )
     }
 
@@ -71,46 +70,50 @@ class LoanAmountViewModel @Inject constructor(
         val currentState = _state.value
         if (currentState !is LoanAmountState.Content) return
 
-        _state.value = currentState.copy(editAmount = value)
+        _state.value = currentState.copy(amount = value.toLong())
     }
 
     private fun onEditDone() {
         val currentState = _state.value
         if (currentState !is LoanAmountState.Content) return
 
-        val maxAmount = currentState.loanConditions.maxAmount
-        val editAmount = currentState.editAmount.toFloatOrNull() ?: 0f
-
-        val amount = editAmount
-            .coerceAtLeast(0f)
-            .coerceAtMost(maxAmount.toFloat())
-
-        _state.value = currentState.copy(
-            isEditing = false,
-            amount = amount,
-            editAmount = amount.toInt().toString()
-        )
+        _state.value = currentState.copy(isEditing = false,)
     }
 
     private fun onAmountChanged(amount: Float) {
         val currentState = _state.value
         if (currentState !is LoanAmountState.Content) return
 
-        _state.value = currentState.copy(amount = amount)
+        _state.value = currentState.copy(amount = amount.toLong())
     }
 
     private fun onContinueClicked() {
         val currentState = _state.value
         if (currentState !is LoanAmountState.Content) return
 
+        val loanResult = validateLoanAmountUseCase(
+            amount = currentState.amount,
+            maxAmount = currentState.loanConditions.maxAmount
+        )
+
+        val hasError = !loanResult.successful
+
+        _state.value = currentState.copy(
+            isEditing = false,
+            amountError = loanResult.errorMessage
+        )
+
+        if (hasError) return
+
         val loanRequest = LoanRequest(
             firstName = "",
             lastName = "",
             phoneNumber = "",
-            amount = currentState.amount.toLong(),
+            amount = currentState.amount,
             percent = currentState.loanConditions.percent,
             period = currentState.loanConditions.period
         )
+
         viewModelScope.launch(coroutineExceptionHandler) {
             _effects.emit(LoanAmountEffect.NavigateToCreateLoan(loanRequest))
         }
@@ -121,7 +124,6 @@ class LoanAmountViewModel @Inject constructor(
             _state.value = LoanAmountState.Loading
             val loanConditions = getLoanConditionsUseCase()
             _state.value = LoanAmountState.Content(
-                amount = 1000f,
                 loanConditions = loanConditions
             )
         }

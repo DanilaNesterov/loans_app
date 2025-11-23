@@ -1,5 +1,6 @@
 package com.example.feature_auth.usecase
 
+import androidx.core.text.isDigitsOnly
 import com.example.feature_auth.R
 import com.example.core_ui.model.UiText
 import com.example.core_ui.model.ValidationResult
@@ -10,7 +11,6 @@ class ValidateUsernameUseCase @Inject constructor() {
     private val usernameRegex = Regex("^[a-zA-Z0-9]+$")
 
     operator fun invoke(username: String): ValidationResult {
-
         if (username.isBlank()) {
             return ValidationResult(
                 successful = false,
@@ -32,7 +32,7 @@ class ValidateUsernameUseCase @Inject constructor() {
             )
         }
 
-        if (hasOnlyDigit(username)) {
+        if (username.isDigitsOnly()) {
             return ValidationResult(
                 successful = false,
                 errorMessage = UiText.StringResource(R.string.username_text_field_error_only_digits)
@@ -48,9 +48,6 @@ class ValidateUsernameUseCase @Inject constructor() {
 
         return ValidationResult(successful = true)
     }
-
-    private fun hasOnlyDigit(username: String): Boolean =
-        username.all { it.isDigit() }
 
     private fun startWithDigit(username: String): Boolean =
         username.first().isDigit()

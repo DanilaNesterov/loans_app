@@ -92,6 +92,7 @@ private fun LoanConditionsCard(
             LoanAmountTextField(
                 state = state,
                 onEvent = onEvent,
+                errorText = state.amountError,
             )
 
             LoanAmountSlider(
@@ -131,7 +132,7 @@ private fun LoanConditionsCardPreview() {
     NesterovHomeworkTheme {
         LoanConditionsCard(
             state = LoanAmountState.Content(
-                amount = 7000f,
+                amount = 7000,
                 loanConditions = LoanConditions(
                     maxAmount = 10000L,
                     percent = 30.0,

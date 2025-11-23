@@ -1,12 +1,13 @@
 package com.example.feature_home.loan_amount.ui
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.selection.TextSelectionColors
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
@@ -23,7 +24,10 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import androidx.core.text.isDigitsOnly
 import com.example.core_loans.domain.model.LoanConditions
+import com.example.core_ui.model.UiText
 import com.example.core_ui.theme.AppTheme
 import com.example.core_ui.theme.NesterovHomeworkTheme
 import com.example.feature_home.R
@@ -33,6 +37,7 @@ import com.example.feature_home.loan_amount.presentation.LoanAmountState
 @Composable
 fun LoanAmountTextField(
     state: LoanAmountState.Content,
+    errorText: UiText?,
     onEvent: (LoanAmountEvent) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -42,59 +47,69 @@ fun LoanAmountTextField(
     ) {
         val focusRequester = remember { FocusRequester() }
 
-        if (state.isEditing) {
-            TextField(
-                value = state.editAmount,
-                onValueChange = { input ->
-                    val filtered = input.filter { it.isDigit() }.take(6)
-                    onEvent(LoanAmountEvent.EditAmountChanged(filtered))
-                },
-                singleLine = true,
-                textStyle = MaterialTheme.typography.headlineMedium.copy(
-                    color = AppTheme.colors.fontPrimary
-                ),
-                keyboardOptions = KeyboardOptions(
-                    keyboardType = KeyboardType.Number,
-                    imeAction = ImeAction.Done
-                ),
-                keyboardActions = KeyboardActions(
-                    onDone = { onEvent(LoanAmountEvent.EditDone) }
-                ),
-                colors = TextFieldDefaults.colors(
-                    focusedContainerColor = Color.Transparent,
-                    unfocusedContainerColor = Color.Transparent,
-                    disabledContainerColor = Color.Transparent,
-                    errorContainerColor = Color.Transparent,
-                    focusedIndicatorColor = Color.Transparent,
-                    unfocusedIndicatorColor = Color.Transparent,
-                    disabledIndicatorColor = Color.Transparent,
-                    errorIndicatorColor = Color.Transparent,
-                    cursorColor = AppTheme.colors.fontPrimary,
-                    selectionColors = TextSelectionColors(
-                        handleColor = AppTheme.colors.fontPrimary,
-                        backgroundColor = AppTheme.colors.fontPrimary,
-                    )
-                ),
-                modifier = Modifier.focusRequester(focusRequester)
-            )
-
-            LaunchedEffect(Unit) {
+        LaunchedEffect(state.isEditing) {
+            if (state.isEditing) {
                 focusRequester.requestFocus()
             }
-
-        } else {
-            Text(
-                text = "${state.amount.toInt()} ₽",
-                style = MaterialTheme.typography.headlineMedium,
-                color = AppTheme.colors.fontPrimary,
-            )
         }
 
-        IconButton(onClick = { onEvent(LoanAmountEvent.EditClicked) }) {
-            Icon(
-                painter = painterResource(R.drawable.ic_edit),
-                tint = AppTheme.colors.iconSecondary,
-                contentDescription = null
+        TextField(
+            value = state.amount.toString(),
+            onValueChange = { newValue ->
+                if (newValue.isDigitsOnly() && newValue.isNotBlank()) {
+                    val newValue = newValue.take(6)
+                    onEvent(LoanAmountEvent.EditAmountChanged(newValue))
+                }
+            },
+            shape = MaterialTheme.shapes.large,
+            enabled = state.isEditing,
+            singleLine = true,
+            textStyle = MaterialTheme.typography.headlineMedium.copy(
+                color = AppTheme.colors.fontPrimary
+            ),
+            keyboardOptions = KeyboardOptions(
+                keyboardType = KeyboardType.Number,
+                imeAction = ImeAction.Done
+            ),
+            keyboardActions = KeyboardActions(
+                onDone = { onEvent(LoanAmountEvent.EditDone) }
+            ),
+            trailingIcon = {
+                Icon(
+                    painter = painterResource(R.drawable.ic_edit),
+                    tint = AppTheme.colors.iconSecondary,
+                    contentDescription = null
+                )
+            },
+            colors = TextFieldDefaults.colors(
+                focusedContainerColor = Color.Transparent,
+                unfocusedContainerColor = Color.Transparent,
+                disabledContainerColor = Color.Transparent,
+                errorContainerColor = Color.Transparent,
+                focusedIndicatorColor = Color.Transparent,
+                unfocusedIndicatorColor = Color.Transparent,
+                disabledIndicatorColor = Color.Transparent,
+                errorIndicatorColor = Color.Transparent,
+                cursorColor = AppTheme.colors.fontPrimary,
+                selectionColors = TextSelectionColors(
+                    handleColor = AppTheme.colors.fontPrimary,
+                    backgroundColor = AppTheme.colors.fontPrimary
+                )
+            ),
+            modifier = Modifier
+                .focusRequester(focusRequester)
+                .width(160.dp)
+                .clickable(
+                    enabled = !state.isEditing,
+                    onClick = { onEvent(LoanAmountEvent.EditClicked) }
+                )
+        )
+
+        if (errorText != null) {
+            Text(
+                text = errorText.asString(),
+                style = MaterialTheme.typography.labelSmall,
+                color = AppTheme.colors.error
             )
         }
     }
@@ -106,7 +121,7 @@ private fun LoanAmountInputPreview() {
     NesterovHomeworkTheme {
         LoanAmountTextField(
             state = LoanAmountState.Content(
-                amount = 7000f,
+                amount = 7000,
                 loanConditions = LoanConditions(
                     maxAmount = 10000L,
                     percent = 30.0,
@@ -114,6 +129,7 @@ private fun LoanAmountInputPreview() {
                 )
             ),
             onEvent = { },
+            errorText = null
         )
     }
 }

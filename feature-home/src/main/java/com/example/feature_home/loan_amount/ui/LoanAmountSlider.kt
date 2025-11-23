@@ -28,7 +28,7 @@ fun LoanAmountSlider(
 ) {
     Column(modifier = modifier) {
         Slider(
-            value = state.amount,
+            value = state.amount.toFloat(),
             onValueChange = { newAmount ->
                 onEvent(LoanAmountEvent.AmountChanged(newAmount))
             },
@@ -78,7 +78,7 @@ private fun LoanAmountSliderPreview() {
     NesterovHomeworkTheme {
         LoanAmountSlider(
             state = LoanAmountState.Content(
-                amount = 7000f,
+                amount = 7000,
                 loanConditions = LoanConditions(
                     maxAmount = 10000L,
                     percent = 30.0,

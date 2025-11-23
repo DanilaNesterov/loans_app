@@ -1,6 +1,7 @@
 package com.example.feature_home.loan_amount.presentation
 
 import com.example.core_loans.domain.model.LoanConditions
+import com.example.core_ui.model.UiText
 
 sealed interface LoanAmountState {
 
@@ -9,9 +10,9 @@ sealed interface LoanAmountState {
     data object Loading : LoanAmountState
 
     data class Content(
-        val amount: Float,
+        val amount: Long = 0,
+        val amountError: UiText? = null,
         val loanConditions: LoanConditions,
         val isEditing: Boolean = false,
-        val editAmount: String = ""
     ) : LoanAmountState
 }
