@@ -123,7 +123,6 @@ private fun RecentLoansCard(
                     )
                 }
             }
-
         }
     } else {
         Text("Здесь будут отображаться ваши активные займы")

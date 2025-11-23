@@ -1,12 +1,13 @@
 package com.example.feature_home.ui.compose
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.sizeIn
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Scaffold
@@ -64,14 +65,13 @@ fun HomeScreen(
                 snackbarHostState = snackbarHostState,
             )
 
-            Box(modifier = Modifier.height(260.dp)) {
-                RecentLoansCardComponent(
-                    viewModel = recentLoansViewModel,
-                    onNavigateToLoanHistory = onNavigateToLoanHistory,
-                    onNavigateToLoanDetails = onNavigateToLoanDetails,
-                    snackbarHostState = snackbarHostState,
-                )
-            }
+            RecentLoansCardComponent(
+                viewModel = recentLoansViewModel,
+                onNavigateToLoanHistory = onNavigateToLoanHistory,
+                onNavigateToLoanDetails = onNavigateToLoanDetails,
+                snackbarHostState = snackbarHostState,
+                modifier = Modifier.sizeIn(maxHeight = 320.dp)
+            )
         }
     }
 }
