@@ -52,6 +52,19 @@ kotlin {
 }
 
 dependencies {
+    implementation(project(":core-loans"))
+    implementation(project(":core-auth"))
+    implementation(project(":core-network"))
+    implementation(project(":core-ui"))
+    implementation(project(":core-di"))
+    implementation(project(":core-navigation"))
+    implementation(project(":feature-auth"))
+    implementation(project(":feature-onboarding"))
+    implementation(project(":feature-home"))
+    implementation(project(":feature-loan-application"))
+    implementation(project(":feature-loan-details"))
+    implementation(project(":feature-menu"))
+    implementation(project(":feature-loan-history"))
     // Room
     implementation(libs.androidx.room.runtime)
     implementation(libs.androidx.room.ktx)
@@ -93,6 +106,7 @@ dependencies {
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)
     testImplementation(libs.junit)
+
     coreLibraryDesugaring(libs.desugar.jdk.libs)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)

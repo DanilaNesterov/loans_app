@@ -1,0 +1,10 @@
+package com.example.feature_auth.usecase
+
+import com.example.core_auth.domain.AuthRepository
+import javax.inject.Inject
+
+class CheckAuthUseCase @Inject constructor(
+    private val repository: AuthRepository
+) {
+    suspend operator fun invoke() = repository.isAuthenticated()
+}

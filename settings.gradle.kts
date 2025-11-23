@@ -21,4 +21,16 @@ dependencyResolutionManagement {
 
 rootProject.name = "Nesterov Homework"
 include(":app")
- 
+include(":feature-auth")
+include(":feature-home")
+include(":feature-loan-application")
+include(":feature-loan-details")
+include(":feature-loan-history")
+include(":feature-menu")
+include(":feature-onboarding")
+include(":core-loans")
+include(":core-auth")
+include(":core-navigation")
+include(":core-ui")
+include(":core-network")
+include(":core-di")

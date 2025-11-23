@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="loan_status_registered">На рассмотрении</string>
+    <string name="loan_status_rejected">Отказано</string>
+    <string name="loan_status_approved">Одобрен</string>
+</resources>

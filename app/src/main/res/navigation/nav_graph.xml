@@ -6,7 +6,7 @@
 
     <fragment
         android:id="@+id/homeFragment"
-        android:name="com.example.nesterovhomework.feature_home.ui.fragment.HomeFragment"
+        android:name="com.example.feature_home.ui.fragment.HomeFragment"
         android:label="HomeFragment">
         <action
             android:id="@+id/action_homeFragment_to_onboardingFragment"
@@ -27,7 +27,7 @@
 
     <fragment
         android:id="@+id/authFragment"
-        android:name="com.example.nesterovhomework.feature_auth.ui.fragment.AuthFragment"
+        android:name="com.example.feature_auth.ui.fragment.AuthFragment"
         android:label="AuthFragment">
         <action
             android:id="@+id/action_authFragment_to_homeFragment"
@@ -42,7 +42,7 @@
 
     <fragment
         android:id="@+id/onboardingFragment"
-        android:name="com.example.nesterovhomework.feature_onboarding.ui.fragment.OnboardingFragment"
+        android:name="com.example.feauture_onboarding.ui.fragment.OnboardingFragment"
         android:label="OnboardingFragment">
         <action
             android:id="@+id/action_onboardingFragment_to_homeFragment"
@@ -54,12 +54,12 @@
 
     <fragment
         android:id="@+id/loanApplicationFragment"
-        android:name="com.example.nesterovhomework.feature_loan_application.ui.LoanApplicationFragment"
+        android:name="com.example.feature_loan_application.ui.fragment.LoanApplicationFragment"
         android:label="LoanApplicationFragment">
 
         <argument
             android:name="loanRequest"
-            app:argType="com.example.nesterovhomework.core_loans.domain.model.LoanRequest" />
+            app:argType="com.example.core_loans.domain.model.LoanRequest" />
         <action
             android:id="@+id/action_loanApplicationFragment_to_loanRegisteredFragment"
             app:destination="@id/loanRegisteredFragment" />
@@ -69,7 +69,7 @@
     </fragment>
     <fragment
         android:id="@+id/loanRegisteredFragment"
-        android:name="com.example.nesterovhomework.feature_loan_application.ui.LoanRegisteredFragment"
+        android:name="com.example.feature_loan_application.ui.fragment.LoanRegisteredFragment"
         android:label="LoanRegisteredFragment" >
         <action
             android:id="@+id/action_loanRegisteredFragment_to_homeFragment"
@@ -80,7 +80,7 @@
     </fragment>
     <fragment
         android:id="@+id/loanHistoryFragment"
-        android:name="com.example.nesterovhomework.feature_loan_history.ui.fragment.LoanHistoryFragment"
+        android:name="com.example.feature_loan_history.ui.fragment.LoanHistoryFragment"
         android:label="LoanHistoryFragment" >
         <action
             android:id="@+id/action_loanHistoryFragment_to_loanDetailsFragment"
@@ -91,7 +91,7 @@
     </fragment>
     <fragment
         android:id="@+id/loanDetailsFragment"
-        android:name="com.example.nesterovhomework.feature_loan_details.ui.fragment.LoanDetailsFragment"
+        android:name="com.example.feature_loan_details.ui.fragment.LoanDetailsFragment"
         android:label="LoanDetailsFragment" >
     <argument
         android:name="loanId"
@@ -102,7 +102,7 @@
     </fragment>
     <fragment
         android:id="@+id/menuFragment"
-        android:name="com.example.nesterovhomework.feature_menu.ui.fragment.MenuFragment"
+        android:name="com.example.feature_menu.ui.fragment.MenuFragment"
         android:label="MenuFragment" >
         <action
             android:id="@+id/action_menuFragment_to_onboardingFragment"

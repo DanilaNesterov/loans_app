@@ -1,12 +1,3 @@
 <resources>
     <string name="app_name">Nesterov Homework</string>
-    <string name="onboarding_text_1">Выберите сумму и нажмите «продолжить». Затем укажите свои данные.\nПосле нажатия «Оформить займ» заявка поступит в банк</string>
-    <string name="onboarding_text_2">Отслеживайте изменение статуса заявки.\nКогда займ будет одобрен, подойдите с паспортом в отделение банка для подписания договора</string>
-    <string name="onboarding_text_3">На главном экране приложения отображается список оформленных займов.</string>
-    <string name="onboarding_title_1">Оформить займ</string>
-    <string name="onboarding_title_2">Получить займ</string>
-    <string name="onboarding_title_3">Оформленные займы</string>
-    <string name="loan_status_registered">На рассмотрении</string>
-    <string name="loan_status_rejected">Отказано</string>
-    <string name="loan_status_approved">Одобрен</string>
 </resources>
