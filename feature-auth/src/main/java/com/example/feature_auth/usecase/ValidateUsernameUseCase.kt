@@ -1,9 +1,8 @@
 package com.example.feature_auth.usecase
 
-import androidx.core.text.isDigitsOnly
-import com.example.feature_auth.R
 import com.example.core_ui.model.UiText
 import com.example.core_ui.model.ValidationResult
+import com.example.feature_auth.R
 import javax.inject.Inject
 
 class ValidateUsernameUseCase @Inject constructor() {
@@ -32,7 +31,7 @@ class ValidateUsernameUseCase @Inject constructor() {
             )
         }
 
-        if (username.isDigitsOnly()) {
+        if (username.all { it.isDigit() }) {
             return ValidationResult(
                 successful = false,
                 errorMessage = UiText.StringResource(R.string.username_text_field_error_only_digits)
