@@ -18,7 +18,6 @@ fun LoadingScreen(modifier: Modifier = Modifier) {
         verticalArrangement = Arrangement.Center,
         modifier = modifier.background(color = AppTheme.colors.backgroundPrimary)
     ) {
-
         CircularProgressIndicator(
             strokeWidth = 4.dp,
             color = AppTheme.colors.primary,

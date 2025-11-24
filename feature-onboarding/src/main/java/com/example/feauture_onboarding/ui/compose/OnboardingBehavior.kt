@@ -15,7 +15,6 @@ fun OnboardingBehavior(
     pagerState: PagerState,
     onNavigateToHome: () -> Unit,
 ) {
-
     LaunchedEffect(state.currentPage) {
         pagerState.animateScrollToPage(state.currentPage)
     }

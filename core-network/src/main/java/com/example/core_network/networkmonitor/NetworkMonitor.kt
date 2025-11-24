@@ -17,9 +17,7 @@ class NetworkMonitor @Inject constructor(
     private val connectivityManager: ConnectivityManager
 ) {
 
-    val isConnectedFlow: Flow<Boolean> = callbackFlow @androidx.annotation.RequiresPermission(
-        android.Manifest.permission.ACCESS_NETWORK_STATE
-    ) {
+    val isConnectedFlow: Flow<Boolean> = callbackFlow {
         val isConnected = isNetworkAvailable()
         trySend(isConnected)
         val callback = object : ConnectivityManager.NetworkCallback() {

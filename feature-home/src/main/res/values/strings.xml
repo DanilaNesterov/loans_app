@@ -2,4 +2,19 @@
 <resources>
     <string name="loan_amount_error_min">Минимум %1$d ₽</string>
     <string name="loan_amount_error_max">Максимум %1$s ₽</string>
+    <string name="loan_amount_card_button_text">Продолжить</string>
+    <string name="loan_amount_card_title">Сумма займа</string>
+    <string name="loan_slider_value_range_min">0 ₽</string>
+    <string name="loan_slider_value_range_max">%1$d ₽</string>
+    <string name="loan_amount_text_field_suffix">₽</string>
+    <string name="loan_amount_card_conditions_text">Под %1$s %% на %2$d дней</string>
+    <string name="laon_amount_card_conditions_title">Условия</string>
+    <string name="recent_loans_empty_text">Здесь будут отображаться ваши активные займы</string>
+    <string name="recent_loans_card_button_text">Посмотреть все</string>
+    <string name="recent_loans_card_title">Мои займы</string>
+    <string name="loan_amount_card_error_text">Ошибка загрузки условий займа</string>
+    <string name="loan_amount_card_error_retry">Попробовать снова</string>
+    <string name="home_banner_text">Деньги наличными\nна любые цели</string>
+    <string name="home_banner_title">Получите займ\nв 2 клика</string>
+    <string name="top_bar_titile">Главная</string>
 </resources>

@@ -3,4 +3,12 @@
     <string name="text_field_error_blank">Поле не может быть пустым</string>
     <string name="text_field_error_only_letters">Только русские буквы</string>
     <string name="text_field_phone_number_error_invalid">Некорректный формат номера</string>
+    <string name="loan_application_info_text">После оформления заявки на займ, банк проведет анализ вашей кредитной истории</string>
+    <string name="phone_number_text_field_label">Телефон</string>
+    <string name="last_name_text_field_label">Фамилия</string>
+    <string name="first_name_text_field_label">Имя</string>
+    <string name="loan_application_form_title">Ваши данные</string>
+    <string name="loan_application_form_button_text">Оформить займ</string>
+    <string name="top_bar_title">Оформление займа</string>
+    <string name="loan_registered_text">Ваша заявка на займ находится на рассмотрении</string>
 </resources>

@@ -3,6 +3,8 @@ package com.example.feature_home.loan_amount.ui
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -21,6 +23,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
@@ -53,10 +56,9 @@ fun LoanAmountTextField(
         }
 
         TextField(
-            value = state.amount.toString(),
+            value = state.amountInput,
             onValueChange = { newValue ->
-                val filtered = newValue.filter { it.isDigit() }.take(6)
-                onEvent(LoanAmountEvent.EditAmountChanged(filtered))
+                onEvent(LoanAmountEvent.EditAmountChanged(newValue))
             },
             shape = MaterialTheme.shapes.large,
             enabled = state.isEditing,
@@ -71,6 +73,13 @@ fun LoanAmountTextField(
             keyboardActions = KeyboardActions(
                 onDone = { onEvent(LoanAmountEvent.EditDone) }
             ),
+            suffix = {
+                Text(
+                    text = stringResource(R.string.loan_amount_text_field_suffix),
+                    style = MaterialTheme.typography.headlineMedium,
+                    color = AppTheme.colors.fontPrimary
+                )
+            },
             trailingIcon = {
                 Icon(
                     painter = painterResource(R.drawable.ic_edit),
@@ -95,7 +104,7 @@ fun LoanAmountTextField(
             ),
             modifier = Modifier
                 .focusRequester(focusRequester)
-                .width(160.dp)
+                .sizeIn(maxWidth = 180.dp)
                 .clickable(
                     enabled = !state.isEditing,
                     onClick = { onEvent(LoanAmountEvent.EditClicked) }

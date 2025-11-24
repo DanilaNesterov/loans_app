@@ -116,6 +116,38 @@
         <argument
             android:name="ShowAppBar"
             android:defaultValue="true"/>
+        <action
+            android:id="@+id/action_menuFragment_to_helpFragment"
+            app:destination="@id/helpFragment" />
+        <action
+            android:id="@+id/action_menuFragment_to_languageFragment"
+            app:destination="@id/languageFragment" />
+        <action
+            android:id="@+id/action_menuFragment_to_specialOfferFragment"
+            app:destination="@id/specialOfferFragment" />
+        <action
+            android:id="@+id/action_menuFragment_to_serviceUnavailableFragment"
+            app:destination="@id/serviceUnavailableFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/helpFragment"
+        android:name="com.example.feature_menu.ui.fragment.HelpFragment"
+        android:label="HelpFragment" />
+    <fragment
+        android:id="@+id/languageFragment"
+        android:name="com.example.feature_menu.ui.fragment.LanguageFragment"
+        android:label="LanguageFragment" />
+    <fragment
+        android:id="@+id/serviceUnavailableFragment"
+        android:name="com.example.core_ui.fragment.ServiceUnavailableFragment"
+        android:label="ServiceUnavailableFragment" />
+    <fragment
+        android:id="@+id/specialOfferFragment"
+        android:name="com.example.feature_menu.ui.fragment.SpecialOfferFragment"
+        android:label="SpecialOfferFragment" >
+        <action
+            android:id="@+id/action_specialOfferFragment_to_serviceUnavailableFragment"
+            app:destination="@id/serviceUnavailableFragment" />
     </fragment>
 
 </navigation>

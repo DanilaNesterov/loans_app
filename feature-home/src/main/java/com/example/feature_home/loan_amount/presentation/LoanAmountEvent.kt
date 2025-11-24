@@ -13,4 +13,6 @@ sealed interface LoanAmountEvent {
     data object EditDone : LoanAmountEvent
 
     data object ScreenFocused : LoanAmountEvent
+
+    data object RetryClicked : LoanAmountEvent
 }

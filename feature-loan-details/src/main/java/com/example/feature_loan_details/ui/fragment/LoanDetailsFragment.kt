@@ -15,6 +15,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import com.example.core_di.ViewModelFactory
+import com.example.core_navigation.AppRouter
 import com.example.core_navigation.getLoanId
 import com.example.core_ui.theme.NesterovHomeworkTheme
 import com.example.feature_loan_details.di.LoanDetailsComponentProvider
@@ -25,6 +26,9 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 class LoanDetailsFragment : Fragment() {
+
+    @Inject
+    lateinit var router: AppRouter
 
     @Inject
     lateinit var factory: ViewModelFactory
@@ -54,7 +58,15 @@ class LoanDetailsFragment : Fragment() {
                     LoanDetailsScreen(
                         viewModel = viewModel,
                         onNavigateBack = { navController.navigateUp() },
-                        modifier = Modifier.Companion.fillMaxSize()
+                        onNavigateToMenu = {
+                            router.navigateToMenu(navController)
+
+                        },
+                        onNavigateToHome = {
+                            router.navigateToHome(navController)
+
+                        },
+                        modifier = Modifier.fillMaxSize()
                     )
                 }
             }

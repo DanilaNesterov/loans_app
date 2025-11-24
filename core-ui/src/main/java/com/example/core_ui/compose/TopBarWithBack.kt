@@ -33,7 +33,7 @@ fun TopBarWithBack(
                 Icon(
                     painter = painterResource(R.drawable.ic_back_arrow),
                     tint = AppTheme.colors.iconSecondary,
-                    contentDescription = "Назад"
+                    contentDescription = null
                 )
             }
         },

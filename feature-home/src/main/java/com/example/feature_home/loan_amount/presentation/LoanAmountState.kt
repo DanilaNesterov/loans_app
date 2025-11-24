@@ -10,9 +10,12 @@ sealed interface LoanAmountState {
     data object Loading : LoanAmountState
 
     data class Content(
-        val amount: Long = 0,
+        val amountInput: String = "1000",
+        val amount: Long = 1000L,
         val amountError: UiText? = null,
         val loanConditions: LoanConditions,
         val isEditing: Boolean = false,
     ) : LoanAmountState
+
+    data object Error : LoanAmountState
 }

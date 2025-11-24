@@ -37,7 +37,6 @@ class App :
     val appComponent: AppComponent
         get() = checkNotNull(_appComponent) {
             error("appComponent is not initialized")
-
         }
 
     override fun onCreate() {

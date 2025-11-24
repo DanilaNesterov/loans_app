@@ -6,5 +6,7 @@ sealed interface LoanHistoryEffect {
 
     data class NavigateToLoanDetails(val id: Long): LoanHistoryEffect
 
-    data class ShowMessage(val message: ErrorMessage) : LoanHistoryEffect
+    data object ShowRefreshSuccessMessage : LoanHistoryEffect
+
+    data class ShowErrorMessage(val message: ErrorMessage) : LoanHistoryEffect
 }

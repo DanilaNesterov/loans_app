@@ -24,7 +24,7 @@ fun TopBarWithClose(
                 Icon(
                     painter = painterResource(R.drawable.ic_close),
                     tint = AppTheme.colors.iconSecondary,
-                    contentDescription = "Закрыть"
+                    contentDescription = null
                 )
             }
         },

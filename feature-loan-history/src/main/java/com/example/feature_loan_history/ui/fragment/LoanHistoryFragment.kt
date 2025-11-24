@@ -56,7 +56,14 @@ class LoanHistoryFragment : Fragment() {
                         onNavigateToLoanDetails = { id ->
                             router.navigateToLoanDetails(navController, id)
                         },
-                        modifier = Modifier.Companion.fillMaxSize()
+                        onNavigateToMenu = {
+                            router.navigateToMenu(navController)
+
+                        },
+                        onNavigateToHome = {
+                            router.navigateToHome(navController)
+                        },
+                        modifier = Modifier.fillMaxSize()
                     )
                 }
             }

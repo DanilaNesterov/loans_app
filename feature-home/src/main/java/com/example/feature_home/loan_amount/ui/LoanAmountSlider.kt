@@ -12,10 +12,12 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.core_loans.domain.model.LoanConditions
 import com.example.core_ui.theme.AppTheme
 import com.example.core_ui.theme.NesterovHomeworkTheme
+import com.example.feature_home.R
 import com.example.feature_home.loan_amount.presentation.LoanAmountEvent
 import com.example.feature_home.loan_amount.presentation.LoanAmountState
 
@@ -56,13 +58,16 @@ fun LoanSliderValueRange(
             modifier = Modifier.fillMaxWidth()
         ) {
             Text(
-                text = "0 ₽",
+                text = stringResource(R.string.loan_slider_value_range_min),
                 style = MaterialTheme.typography.labelSmall,
                 color = AppTheme.colors.fontSecondary
             )
 
             Text(
-                text = "${state.loanConditions.maxAmount} ₽",
+                text = stringResource(
+                    R.string.loan_slider_value_range_max,
+                    state.loanConditions.maxAmount
+                ),
                 style = MaterialTheme.typography.labelSmall,
                 color = AppTheme.colors.fontSecondary
             )

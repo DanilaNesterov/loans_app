@@ -2,11 +2,18 @@
 <resources>
     <string name="username_text_field_error_blank">Логин не может быть пустым</string>
     <string name="text_field_error_only_letters_and_digits">Только цифры и латинские буквы</string>
-    <string name="username_text_field_error_length">Длина логина должна быть 4-16 символов</string>
+    <string name="username_text_field_error_length">Длина логина должна быть 4–16 символов</string>
     <string name="password_text_field_error_blank">Пароль не может быть пустым</string>
     <string name="password_text_field_error_length">Длина пароля должны быть минимум %1$d символов</string>
     <string name="password_text_field_error_contains_only_letters_and_digits">Пароль должен содержать хотя бы одну букву и цифру</string>
     <string name="confirm_password_text_field_error_dont_match">Пароли не совпадают</string>
     <string name="username_text_field_error_only_digits">Логин не может содержать только цифры</string>
     <string name="username_text_field_error_start_with_digit">Логин не может начинаться с цифры</string>
+    <string name="username_text_field_label">Логин</string>
+    <string name="register_form_submit_button_text">Зарегистрироваться</string>
+    <string name="confirm_password_text_field_label">Повторите пароль</string>
+    <string name="password_text_field_label">Пароль</string>
+    <string name="login_form_submit_button_text">Войти</string>
+    <string name="auth_mode_register_tab_text">Регистрация</string>
+    <string name="auth_mode_login_tab_text">Вход</string>
 </resources>

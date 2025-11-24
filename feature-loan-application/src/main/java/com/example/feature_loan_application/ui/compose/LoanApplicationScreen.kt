@@ -21,14 +21,18 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.core_ui.compose.AppBottomNavBar
+import com.example.core_ui.compose.BottomNavBarDestination
 import com.example.core_ui.compose.LoadingScreen
 import com.example.core_ui.compose.TopBarWithBack
 import com.example.core_ui.model.UiText
 import com.example.core_ui.theme.AppTheme
+import com.example.feature_loan_application.R
 import com.example.feature_loan_application.presentation.LoanApplicationEvent
 import com.example.feature_loan_application.presentation.LoanApplicationState
 import com.example.feature_loan_application.presentation.LoanApplicationViewModel
@@ -38,6 +42,8 @@ fun LoanApplicationScreen(
     viewModel: LoanApplicationViewModel,
     onNavigateToBack: () -> Unit,
     onNavigateToLoanRegistered: () -> Unit,
+    onNavigateToHome: () -> Unit,
+    onNavigateToMenu: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -46,15 +52,22 @@ fun LoanApplicationScreen(
     Scaffold(
         topBar = {
             TopBarWithBack(
-                title = "Оформление займа",
+                title = stringResource(R.string.top_bar_title),
                 onBackClick = onNavigateToBack,
             )
         },
         bottomBar = {
-            ApplyLoanButton(
-                onEvent = viewModel::onEvent,
-                modifier = Modifier.padding(16.dp)
-            )
+            Column {
+                ApplyLoanButton(
+                    onEvent = viewModel::onEvent,
+                    modifier = Modifier.padding(16.dp)
+                )
+                AppBottomNavBar(
+                    currentRoute = BottomNavBarDestination.Home,
+                    onHomeClick = { onNavigateToHome() },
+                    onMenuClick = { onNavigateToMenu() }
+                )
+            }
         },
         snackbarHost = { SnackbarHost(snackbarHostState) },
         modifier = modifier
@@ -98,7 +111,7 @@ private fun ApplyLoanButton(
         modifier = modifier.fillMaxWidth()
     ) {
         Text(
-            text = "Оформить займ",
+            text = stringResource(R.string.loan_application_form_button_text),
             style = MaterialTheme.typography.bodyMedium,
             color = AppTheme.colors.fontPrimary
         )
@@ -117,7 +130,7 @@ private fun LoanApplicationContent(
                 modifier = modifier.fillMaxSize()
             ) {
                 Text(
-                    text = "Ваши данные",
+                    text = stringResource(R.string.loan_application_form_title),
                     style = MaterialTheme.typography.bodyLarge,
                     color = AppTheme.colors.fontPrimary
                 )
@@ -128,7 +141,7 @@ private fun LoanApplicationContent(
                         val filtered = newValue.filter { it.isLetter() }
                         onEvent(LoanApplicationEvent.FirstNameChanged(filtered))
                     },
-                    label = "Имя",
+                    label = stringResource(R.string.first_name_text_field_label),
                     errorText = state.firstNameError,
                     keyboardOptions = KeyboardOptions(
                         keyboardType = KeyboardType.Text,
@@ -145,7 +158,7 @@ private fun LoanApplicationContent(
                         val filtered = newValue.filter { it.isLetter() }
                         onEvent(LoanApplicationEvent.LastNameChanged(filtered))
                     },
-                    label = "Фамилия",
+                    label = stringResource(R.string.last_name_text_field_label),
                     keyboardOptions = KeyboardOptions(
                         keyboardType = KeyboardType.Text,
                         imeAction = ImeAction.Next
@@ -163,7 +176,7 @@ private fun LoanApplicationContent(
                         onEvent(LoanApplicationEvent.PhoneNumberChanged(filtered))
                     },
                     errorText = state.phoneNumberError,
-                    label = "Телефон",
+                    label = stringResource(R.string.phone_number_text_field_label),
                     keyboardOptions = KeyboardOptions(
                         keyboardType = KeyboardType.Phone,
                         imeAction = ImeAction.Done
@@ -186,7 +199,7 @@ private fun LoanApplicationContent(
 @Composable
 private fun LoanApplicationInfoText(modifier: Modifier = Modifier) {
     Text(
-        text = "После оформления заявки на займ, банк проведет анализ вашей кредитной истории",
+        text = stringResource(R.string.loan_application_info_text),
         style = MaterialTheme.typography.labelSmall,
         color = AppTheme.colors.fontSecondary,
         modifier = modifier

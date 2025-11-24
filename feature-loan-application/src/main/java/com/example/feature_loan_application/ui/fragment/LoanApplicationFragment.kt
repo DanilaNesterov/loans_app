@@ -64,7 +64,15 @@ class LoanApplicationFragment : Fragment() {
                         onNavigateToLoanRegistered = {
                             router.navigateToLoanRegistered(navController)
                         },
-                        modifier = Modifier.Companion.fillMaxSize()
+                        onNavigateToMenu = {
+                            router.navigateToMenu(navController)
+
+                        },
+                        onNavigateToHome = {
+                            router.navigateToHome(navController)
+
+                        },
+                        modifier = Modifier.fillMaxSize()
                     )
                 }
             }

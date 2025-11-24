@@ -38,12 +38,15 @@ android {
 kotlin {
     compilerOptions {
         jvmTarget.set(JvmTarget.JVM_17)
+        freeCompilerArgs.set(listOf("-XXLanguage:+PropertyParamAnnotationDefaultTargetMode"))
     }
 }
 
 dependencies {
     implementation(project(":core-loans"))
     implementation(project(":core-network"))
+    implementation(project(":core-navigation"))
+    implementation(libs.androidx.navigation.fragment)
     implementation(libs.dagger)
     implementation(libs.material)
     implementation(libs.androidx.appcompat)

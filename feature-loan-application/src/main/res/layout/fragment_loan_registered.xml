@@ -22,8 +22,7 @@
             android:layout_height="wrap_content"
             android:elevation="0dp"
             android:navigationIcon="@drawable/ic_close"
-            android:stateListAnimator="@null"
-            android:title="На рассмотрении"/>
+            android:stateListAnimator="@null" />
     </com.google.android.material.appbar.AppBarLayout>
 
     <ImageView
@@ -44,7 +43,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
         android:fontFamily="@font/montserrat_regular"
-        android:text="Ваша заявка на займ находится на рассмотрении"
+        android:text="@string/loan_registered_text"
         android:textAlignment="center"
         android:textColor="@color/font_primary"
         android:textSize="20sp"
@@ -64,7 +63,7 @@
         android:paddingHorizontal="16dp"
         android:paddingVertical="10dp"
         android:stateListAnimator="@null"
-        android:text="Вернуться на главную"
+        android:text="@string/button_text_back_to_home"
         android:textAllCaps="false"
         android:textColor="@color/font_primary"
         app:cornerRadius="8dp"

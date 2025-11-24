@@ -6,4 +6,7 @@
     <string name="onboarding_title_1">Оформить займ</string>
     <string name="onboarding_title_2">Получить займ</string>
     <string name="onboarding_title_3">Оформленные займы</string>
+    <string name="pager_button_button_close_text">Закрыть</string>
+    <string name="pager_button_button_next_text">Далее</string>
+    <string name="pager_button_button_back_text">Назад</string>
 </resources>

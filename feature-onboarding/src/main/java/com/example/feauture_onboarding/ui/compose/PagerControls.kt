@@ -20,11 +20,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.core_ui.theme.AppTheme
 import com.example.core_ui.theme.NesterovHomeworkTheme
+import com.example.feauture_onboarding.R
 
 @Composable
 fun PageControls(
@@ -45,7 +47,7 @@ fun PageControls(
     ) {
         if (currentPage > 0) {
             PagerButton(
-                text = "Назад",
+                text = stringResource(R.string.pager_button_button_back_text),
                 onClick = onBackClick,
                 modifier = Modifier.weight(1f)
             )
@@ -63,12 +65,11 @@ fun PageControls(
             totalPages = totalPages
         )
 
-
         PagerButton(
             text = if (currentPage != totalPages - 1) {
-                "Далее"
+                stringResource(R.string.pager_button_button_next_text)
             } else {
-                "Закрыть"
+                stringResource(R.string.pager_button_button_close_text)
             },
             onClick = if (currentPage < totalPages - 1) {
                 onNextClick

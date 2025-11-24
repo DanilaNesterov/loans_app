@@ -72,29 +72,60 @@ class AuthViewModel @Inject constructor(
 
     fun onEvent(event: AuthEvent) {
         when (event) {
-            is AuthEvent.UsernameChanged -> onFormChanged { it.copy(username = event.username) }
 
-            is AuthEvent.PasswordChanged -> onFormChanged { it.copy(password = event.password) }
+            is AuthEvent.UsernameChanged           -> onUsernameChanged(event.username)
 
-            is AuthEvent.ConfirmPasswordChanged -> onFormChanged { it.copy(confirmPassword = event.confirmPassword) }
+            is AuthEvent.PasswordChanged           -> onPasswordChanged(event.password)
 
-            is AuthEvent.PasswordVisibilityChanged -> onFormChanged { it.copy(passwordVisible = event.visible) }
+            is AuthEvent.ConfirmPasswordChanged    -> onConfirmPasswordChanged(event.confirmPassword)
 
-            is AuthEvent.ModeChanged -> onModeChanged(event.mode)
+            is AuthEvent.PasswordVisibilityChanged -> onPasswordVisibilityChanged(event.isVisible)
 
-            is AuthEvent.LoginClicked -> onLoginClicked()
+            is AuthEvent.ModeChanged               -> onModeChanged(event.mode)
 
-            is AuthEvent.RegisterClicked -> onRegisteredClicked()
+            is AuthEvent.LoginClicked              -> onLoginClicked()
 
-            is AuthEvent.ScreenFocused -> checkAuthorization()
+            is AuthEvent.RegisterClicked           -> onRegisteredClicked()
+
+            is AuthEvent.ScreenFocused             -> checkAuthorization()
         }
     }
 
-    private fun onFormChanged(update: (AuthState.Content) -> AuthState.Content) {
+    private fun onUsernameChanged(username: String) {
         val currentState = _state.value
         if (currentState !is AuthState.Content) return
 
-        _state.value = update(currentState)
+        _state.value = currentState.copy(
+            username = username,
+            usernameError = null
+        )
+    }
+
+    private fun onPasswordChanged(password: String) {
+        val currentState = _state.value
+        if (currentState !is AuthState.Content) return
+
+        _state.value = currentState.copy(
+            password = password,
+            passwordError = null
+        )
+    }
+
+    private fun onConfirmPasswordChanged(confirmPassword: String) {
+        val currentState = _state.value
+        if (currentState !is AuthState.Content) return
+
+        _state.value = currentState.copy(
+            confirmPassword = confirmPassword,
+            confirmPasswordError = null
+        )
+    }
+
+    private fun onPasswordVisibilityChanged(isVisible: Boolean) {
+        val currentState = _state.value
+        if (currentState !is AuthState.Content) return
+
+        _state.value = currentState.copy(passwordVisible = isVisible)
     }
 
     private fun onModeChanged(mode: AuthMode) {
@@ -127,7 +158,7 @@ class AuthViewModel @Inject constructor(
             usernameResult,
             passwordResult,
             confirmPasswordResult
-        ).any { !it.successful}
+        ).any { !it.successful }
 
         _state.value = currentState.copy(
             usernameError = usernameResult.errorMessage,
@@ -155,7 +186,7 @@ class AuthViewModel @Inject constructor(
         val hasError = listOf(
             usernameResult,
             passwordResult,
-        ).any { !it.successful}
+        ).any { !it.successful }
 
         _state.value = currentState.copy(
             usernameError = usernameResult.errorMessage,

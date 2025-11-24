@@ -24,10 +24,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.example.core_ui.R
+import com.example.core_ui.compose.AppBottomNavBar
+import com.example.core_ui.compose.BottomNavBarDestination
 import com.example.core_ui.compose.TopBarWithHelp
 import com.example.core_ui.theme.AppTheme
+import com.example.feature_menu.R
 import com.example.feature_menu.presentation.MenuEvent
 import com.example.feature_menu.presentation.MenuState
 import com.example.feature_menu.presentation.MenuViewModel
@@ -43,6 +46,7 @@ fun MenuScreen(
     onNavigateToLanguage: () -> Unit,
     onNavigateToAuth: () -> Unit,
     onNavigateToOnboarding: () -> Unit,
+    onNavigateToHome: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val state by viewModel.state.collectAsState()
@@ -52,8 +56,17 @@ fun MenuScreen(
         snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
             TopBarWithHelp(
-                title = "Меню",
+                title = stringResource(
+                    R.string.menu_screen_top_bar_title
+                ),
                 onHelpClick = onNavigateToOnboarding,
+            )
+        },
+        bottomBar = {
+            AppBottomNavBar(
+                currentRoute = BottomNavBarDestination.Menu,
+                onHomeClick = { onNavigateToHome() },
+                onMenuClick = { }
             )
         },
         modifier = modifier
@@ -91,32 +104,32 @@ private fun MenuContent(
 ) {
     Column(modifier = modifier.fillMaxSize()) {
         MenuItem(
-            text = "Мои займы",
+            text = stringResource(R.string.menu_item_loan_history),
             onMenuItemClick = { onEvent(MenuEvent.LoanHistoryClicked) }
         )
 
         MenuItem(
-            text = "Предложения для вас",
+            text = stringResource(R.string.menu_item_special_offer),
             onMenuItemClick = { onEvent(MenuEvent.SpecialOfferClicked) }
         )
 
         MenuItem(
-            text = "Отделения банка",
+            text = stringResource(R.string.menu_item_bank_branch),
             onMenuItemClick = { onEvent(MenuEvent.BankBranchClicked) }
         )
 
         MenuItem(
-            text = "Помощь",
+            text = stringResource(R.string.menu_item_help),
             onMenuItemClick = { onEvent(MenuEvent.HelpClicked) }
         )
 
         MenuItem(
-            text = "Язык",
+            text = stringResource(R.string.menu_item_language),
             onMenuItemClick = { onEvent(MenuEvent.LanguageClicked) }
         )
 
         MenuItem(
-            text = "Выйти",
+            text = stringResource(R.string.menu_item_logout),
             onMenuItemClick = { onEvent(MenuEvent.LogoutClicked) }
         )
 
@@ -135,7 +148,7 @@ private fun LogoutAlertDialog(
         onDismissRequest = { onEvent(MenuEvent.LogoutCancelClicked) },
         title = {
             Text(
-                text = "Вы уверены, что хотите выйти?",
+                text = stringResource(R.string.logout_dialog_title),
                 style = MaterialTheme.typography.headlineMedium,
                 color = AppTheme.colors.fontPrimary
             )
@@ -143,7 +156,8 @@ private fun LogoutAlertDialog(
         confirmButton = {
             TextButton(onClick = { onEvent(MenuEvent.LogoutConfirmClicked) }) {
                 Text(
-                    text = "Выйти",
+                    text = stringResource(R.string.logout_dialog_confirm_button_text
+                    ),
                     style = MaterialTheme.typography.bodyMedium,
                     color = AppTheme.colors.primaryDark
                 )
@@ -152,7 +166,7 @@ private fun LogoutAlertDialog(
         dismissButton = {
             TextButton(onClick = { onEvent(MenuEvent.LogoutCancelClicked) }) {
                 Text(
-                    text = "Отмена",
+                    text = stringResource(R.string.logout_dialog_dismiss_button_text),
                     style = MaterialTheme.typography.bodyMedium,
                     color = AppTheme.colors.primaryDark
                 )
@@ -185,7 +199,7 @@ private fun MenuItem(
         )
 
         Icon(
-            painter = painterResource(R.drawable.ic_arrow),
+            painter = painterResource(com.example.core_ui.R.drawable.ic_arrow),
             contentDescription = null
         )
     }

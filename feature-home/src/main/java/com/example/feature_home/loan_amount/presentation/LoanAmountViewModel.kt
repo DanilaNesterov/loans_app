@@ -32,27 +32,26 @@ class LoanAmountViewModel @Inject constructor(
         val error = errorMapper.throwableToErrorMessage(throwable)
         viewModelScope.launch {
             _effects.emit(LoanAmountEffect.ShowMessage(error))
-            val current = _state.value
-            if (current is LoanAmountState.Loading) {
-                _state.value = LoanAmountState.Initial
-            }
+            _state.value = LoanAmountState.Error
         }
     }
 
     fun onEvent(event: LoanAmountEvent) {
 
         when (event) {
-            is LoanAmountEvent.AmountChanged     -> onAmountChanged(event.amount)
+            is LoanAmountEvent.AmountChanged -> onAmountChanged(event.amount)
 
-            is LoanAmountEvent.ContinueClicked   -> onContinueClicked()
+            is LoanAmountEvent.ContinueClicked -> onContinueClicked()
 
-            is LoanAmountEvent.EditClicked       -> onEditClicked()
+            is LoanAmountEvent.EditClicked -> onEditClicked()
 
             is LoanAmountEvent.EditAmountChanged -> onEditAmountChanged(event.value)
 
-            is LoanAmountEvent.EditDone          -> onEditDone()
+            is LoanAmountEvent.EditDone -> onEditDone()
 
-            is LoanAmountEvent.ScreenFocused     -> getLoanConditions()
+            is LoanAmountEvent.ScreenFocused -> getLoanConditions()
+
+            is LoanAmountEvent.RetryClicked -> getLoanConditions()
         }
     }
 
@@ -66,25 +65,49 @@ class LoanAmountViewModel @Inject constructor(
         )
     }
 
-    private fun onEditAmountChanged(value: String) {
+    private fun onEditAmountChanged(amount: String) {
         val currentState = _state.value
         if (currentState !is LoanAmountState.Content) return
 
-        _state.value = currentState.copy(amount = value.toLong())
+        val amountInput = amount.filter { it.isDigit() }.take(6)
+
+        val newAmount = amountInput.toLongOrNull() ?: currentState.amount
+
+        _state.value = currentState.copy(
+            amountInput = amountInput,
+            amount = newAmount,
+            amountError = null
+        )
     }
 
     private fun onEditDone() {
         val currentState = _state.value
         if (currentState !is LoanAmountState.Content) return
 
-        _state.value = currentState.copy(isEditing = false,)
+        val correctAmount = if (currentState.amountInput.isBlank()) {
+            DEFAULT_AMOUNT
+        } else {
+            currentState.amount
+        }
+
+        _state.value = currentState.copy(
+            amount = correctAmount,
+            amountInput = correctAmount.toString(),
+            isEditing = false,
+            amountError = null
+        )
     }
 
     private fun onAmountChanged(amount: Float) {
         val currentState = _state.value
         if (currentState !is LoanAmountState.Content) return
 
-        _state.value = currentState.copy(amount = amount.toLong())
+        val amountLong = amount.toLong()
+
+        _state.value = currentState.copy(
+            amount = amountLong,
+            amountInput = amountLong.toString()
+        )
     }
 
     private fun onContinueClicked() {
@@ -127,5 +150,9 @@ class LoanAmountViewModel @Inject constructor(
                 loanConditions = loanConditions
             )
         }
+    }
+
+    private companion object {
+        private const val DEFAULT_AMOUNT = 1000L
     }
 }

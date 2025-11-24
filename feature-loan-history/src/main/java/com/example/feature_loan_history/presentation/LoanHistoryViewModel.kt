@@ -29,7 +29,7 @@ class LoanHistoryViewModel @Inject constructor(
     private val coroutineExceptionHandler = CoroutineExceptionHandler { _, throwable ->
         val error = errorMapper.throwableToErrorMessage(throwable)
         viewModelScope.launch {
-            _effects.emit(LoanHistoryEffect.ShowMessage(error))
+            _effects.emit(LoanHistoryEffect.ShowErrorMessage(error))
         }
     }
 
@@ -63,6 +63,8 @@ class LoanHistoryViewModel @Inject constructor(
             val loanHistoryUi = loanHistory.map {loanUiMapper.toUi(it) }
 
             _state.value = LoanHistoryState.Content(loanHistoryUi)
+
+            _effects.emit(LoanHistoryEffect.ShowRefreshSuccessMessage)
         }
     }
 

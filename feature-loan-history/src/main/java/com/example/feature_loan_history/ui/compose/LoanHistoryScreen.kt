@@ -25,12 +25,18 @@ import com.example.feature_loan_history.presentation.LoanHistoryViewModel
 import androidx.compose.material.pullrefresh.PullRefreshIndicator
 import androidx.compose.material.pullrefresh.pullRefresh
 import androidx.compose.material.pullrefresh.rememberPullRefreshState
+import androidx.compose.ui.res.stringResource
+import com.example.core_ui.compose.AppBottomNavBar
+import com.example.core_ui.compose.BottomNavBarDestination
+import com.example.feature_loan_history.R
 
 @OptIn(ExperimentalMaterialApi::class)
 @Composable
 fun LoanHistoryScreen(
     viewModel: LoanHistoryViewModel,
     onNavigateToBack: () -> Unit,
+    onNavigateToHome: () -> Unit,
+    onNavigateToMenu: () -> Unit,
     onNavigateToLoanDetails: (Long) -> Unit,
     modifier: Modifier = Modifier
 
@@ -48,8 +54,15 @@ fun LoanHistoryScreen(
     Scaffold(
         topBar = {
             TopBarWithBack(
-                title = "Мои займы",
+                title = stringResource(R.string.top_bar_title),
                 onBackClick = onNavigateToBack
+            )
+        },
+        bottomBar = {
+            AppBottomNavBar(
+                currentRoute = BottomNavBarDestination.Menu,
+                onHomeClick = { onNavigateToHome() },
+                onMenuClick = { onNavigateToMenu() }
             )
         },
         snackbarHost = { SnackbarHost(snackbarHostState) },

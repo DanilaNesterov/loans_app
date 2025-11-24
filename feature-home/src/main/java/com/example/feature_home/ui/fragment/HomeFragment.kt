@@ -40,10 +40,6 @@ class HomeFragment : Fragment() {
 
     private val recentLoansViewModel: RecentLoansViewModel by viewModels { factory }
 
-    private val loanRequest: LoanRequest? by lazy {
-        arguments.getLoanRequest()
-    }
-
     override fun onAttach(context: Context) {
         super.onAttach(context)
         (context.applicationContext as HomeComponentProvider)
@@ -75,7 +71,11 @@ class HomeFragment : Fragment() {
                         onNavigateToLoanDetails = { id ->
                             router.navigateToLoanDetails(navController, id)
                         },
+                        onNavigateToMenu = {
+                            router.navigateToMenu(navController)
+                        },
                         modifier = Modifier.fillMaxSize()
+
                     )
                 }
             }

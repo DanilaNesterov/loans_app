@@ -55,7 +55,7 @@ fun AuthScreen(
                 state = state,
                 modifier = Modifier
                     .align(Alignment.TopCenter)
-                    .padding(top = 256.dp)
+                    .padding(top = 320.dp)
             )
 
             AuthFormContent(
@@ -85,7 +85,7 @@ private fun AuthLogoContent(
     ) {
         Image(
             painter = painterResource(R.drawable.logo_night),
-            contentDescription = "Логотип",
+            contentDescription = null,
             contentScale = ContentScale.Fit,
             modifier = Modifier
                 .height(100.dp)

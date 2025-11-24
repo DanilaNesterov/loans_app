@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.sizeIn
-import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Scaffold
@@ -16,10 +15,14 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.core_loans.domain.model.LoanRequest
+import com.example.core_ui.compose.AppBottomNavBar
+import com.example.core_ui.compose.BottomNavBarDestination
 import com.example.core_ui.compose.TopBarWithHelp
 import com.example.core_ui.theme.AppTheme
+import com.example.feature_home.R
 import com.example.feature_home.loan_amount.presentation.LoanAmountViewModel
 import com.example.feature_home.loan_amount.ui.LoanAmountCardComponent
 import com.example.feature_home.recent_loans.presentation.RecentLoansViewModel
@@ -32,6 +35,7 @@ fun HomeScreen(
     onNavigateToOnboarding: () -> Unit,
     onNavigateToCreateLoan: (LoanRequest) -> Unit,
     onNavigateToLoanHistory: () -> Unit,
+    onNavigateToMenu: () -> Unit,
     onNavigateToLoanDetails: (Long) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -41,7 +45,14 @@ fun HomeScreen(
         topBar = {
             TopBarWithHelp(
                 onHelpClick = onNavigateToOnboarding,
-                title = "Главная"
+                title = stringResource(R.string.top_bar_titile)
+            )
+        },
+        bottomBar = {
+            AppBottomNavBar(
+                currentRoute = BottomNavBarDestination.Home,
+                onHomeClick = { },
+                onMenuClick = { onNavigateToMenu() }
             )
         },
         snackbarHost = { SnackbarHost(snackbarHostState) },

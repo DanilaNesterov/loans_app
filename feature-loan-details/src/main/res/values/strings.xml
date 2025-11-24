@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="loan_detail_row_phone_number_label">Номер</string>
+    <string name="loan_detail_row_phone_number_value">+ %1$s</string>
+    <string name="loan_detail_row_last_name_label">Фамилия</string>
+    <string name="loan_detail_row_first_name_label">Имя</string>
+    <string name="loan_detail_row_amount_label">Сумма</string>
+    <string name="loan_detail_row_amount_value">%1$s ₽</string>
+    <string name="loan_detail_row_percent_value">%1$s %%</string>
+    <string name="loan_detail_row_percent_label">Процент</string>
+    <string name="loan_detail_row_period_label">Период (дней)</string>
+    <string name="loan_detail_row_date_label">Дата оформления</string>
+    <string name="loan_detail_row_id_value">№ %1$d</string>
+    <string name="loan_detail_row_id_label">Номер займа</string>
+    <string name="loan_detail_row_state_label">Статус</string>
+    <string name="top_bar_title">№ %1$d</string>
+</resources>

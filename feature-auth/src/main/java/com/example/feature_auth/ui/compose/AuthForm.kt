@@ -28,6 +28,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -36,6 +37,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.core_ui.model.UiText
 import com.example.core_ui.theme.AppTheme
+import com.example.feature_auth.R
 import com.example.feature_auth.presentation.AuthEvent
 import com.example.feature_auth.presentation.AuthMode
 import com.example.feature_auth.presentation.AuthState
@@ -103,7 +105,7 @@ private fun AuthModeTabs(
         modifier = modifier.fillMaxWidth()
     ) {
         AuthModeTabItem(
-            text = "Вход",
+            text = stringResource(R.string.auth_mode_login_tab_text),
             selected = mode == AuthMode.LOGIN,
             onClick = { onModeChange(AuthMode.LOGIN) },
             modifier = Modifier.weight(1f)
@@ -116,7 +118,7 @@ private fun AuthModeTabs(
         )
 
         AuthModeTabItem(
-            text = "Регистрация",
+            text = stringResource(R.string.auth_mode_register_tab_text),
             selected = mode == AuthMode.REGISTER,
             onClick = { onModeChange(AuthMode.REGISTER) },
             modifier = Modifier.weight(1f)
@@ -182,7 +184,7 @@ private fun LoginForm(
             onValueChange = onPasswordChanged,
             visible = passwordVisible,
             onVisibilityChange = onPasswordVisibilityChange,
-            label = "Пароль",
+            label = stringResource(R.string.confirm_password_text_field_label),
             keyboardOptions = KeyboardOptions(
                 keyboardType = KeyboardType.Password,
                 imeAction = ImeAction.Done
@@ -193,7 +195,7 @@ private fun LoginForm(
         Spacer(Modifier.height(12.dp))
 
         SubmitButton(
-            text = "Войти",
+            text = stringResource(R.string.login_form_submit_button_text),
             onClick = onLoginClick,
             isEnabled = submitIsEnabled
         )
@@ -236,7 +238,7 @@ private fun RegisterForm(
             onValueChange = onPasswordChanged,
             visible = passwordVisible,
             onVisibilityChange = onPasswordVisibilityChange,
-            label = "Пароль",
+            label = stringResource(R.string.password_text_field_label),
             keyboardOptions = KeyboardOptions(
                 keyboardType = KeyboardType.Password,
                 imeAction = ImeAction.Next
@@ -251,7 +253,7 @@ private fun RegisterForm(
             onValueChange = onConfirmPasswordChanged,
             visible = passwordVisible,
             onVisibilityChange = onPasswordVisibilityChange,
-            label = "Повторите пароль",
+            label = stringResource(R.string.confirm_password_text_field_label),
             keyboardOptions = KeyboardOptions(
                 keyboardType = KeyboardType.Password,
                 imeAction = ImeAction.Done
@@ -262,7 +264,7 @@ private fun RegisterForm(
         Spacer(Modifier.height(12.dp))
 
         SubmitButton(
-            text = "Зарегистрироваться",
+            text = stringResource(R.string.register_form_submit_button_text),
             isEnabled = submitIsEnabled,
             onClick = onRegisterClick,
         )
@@ -282,7 +284,7 @@ private fun LoginField(
         shape = MaterialTheme.shapes.medium,
         label = {
             Text(
-                text = "Логин",
+                text = stringResource(R.string.username_text_field_label),
                 style = MaterialTheme.typography.bodyMedium,
                 color = AppTheme.colors.fontPrimary
             )
@@ -343,8 +345,8 @@ private fun PasswordField(
     onValueChange: (String) -> Unit,
     visible: Boolean,
     onVisibilityChange: (Boolean) -> Unit,
-    label: String,
     keyboardOptions: KeyboardOptions,
+    label: String,
     errorText: UiText?,
     modifier: Modifier = Modifier
 ) {
@@ -382,7 +384,7 @@ private fun PasswordField(
         } else {
             PasswordVisualTransformation()
         },
-        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+        keyboardOptions = keyboardOptions,
         trailingIcon = {
             val image = if (visible) {
                 Icons.Filled.Visibility

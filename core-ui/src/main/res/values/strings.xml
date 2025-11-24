@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bottom_nav_item_home">Главная</string>
+    <string name="bottom_nav_item_menu">Меню</string>
+    <string name="laon_list_item_amount">%1$s ₽</string>
+    <string name="loan_list_item_id">№ %1$d</string>
+    <string name="button_text_back_to_home">Вернуться на главную</string>
+    <string name="snackbar_error_no_internet">Сервис временно недоступен</string>
+    <string name="snackbar_error_bad_request">Сервис временно недоступен</string>
+    <string name="snackbar_error_server">Сервис временно недоступен</string>
+    <string name="snackbar_error_unknown">Неизвестная ошибка: %1$s</string>
+    <string name="snackbar_error_not_found">Данные не найдены</string>
+    <string name="snackbar_error_user_bad_request">Пользователь с таким именем уже существует</string>
+    <string name="snackbar_error_user_not_found">Пользователь не найден</string>
+    <string name="snackbar_error_timeout">Превышено время ожидания</string>
+    <string name="service_unavailable_screen_text">Сервис временно недоступен</string>
+</resources>

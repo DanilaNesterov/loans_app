@@ -20,4 +20,12 @@ interface AppRouter {
     fun navigateToLoanRegistered(navController: NavController)
 
     fun navigateToAuth(navController: NavController)
+
+    fun navigateToHelp(navController: NavController)
+
+    fun navigateToServiceUnavailable(navController: NavController)
+
+    fun navigateToLanguage(navController: NavController)
+
+    fun navigateToSpecialOffer(navController: NavController)
 }

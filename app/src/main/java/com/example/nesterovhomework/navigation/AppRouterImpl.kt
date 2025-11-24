@@ -23,22 +23,25 @@ class AppRouterImpl : AppRouter {
         navController.navigateWithClearStack(R.id.onboardingFragment)
     }
 
-    override fun navigateToLoanApplication(navController: NavController, loanRequest: LoanRequest) {
+    override fun navigateToLoanApplication(
+        navController: NavController,
+        loanRequest: LoanRequest
+    ) {
         val bundle = Bundle().apply {
             putLoanRequest(loanRequest)
         }
-        navController.navigate(R.id.loanApplicationFragment, bundle)
+        navController.navigateWithAnim(R.id.loanApplicationFragment, bundle)
     }
 
     override fun navigateToLoanDetails(navController: NavController, loanId: Long) {
         val bundle = Bundle().apply {
             putLoanId(loanId)
         }
-        navController.navigate(R.id.loanDetailsFragment, bundle)
+        navController.navigateWithAnim(R.id.loanDetailsFragment, bundle)
     }
 
     override fun navigateToLoanHistory(navController: NavController) {
-        navController.navigate(R.id.loanHistoryFragment)
+        navController.navigateWithAnim(R.id.loanHistoryFragment)
     }
 
     override fun navigateToLoanRegistered(navController: NavController) {
@@ -48,14 +51,54 @@ class AppRouterImpl : AppRouter {
     override fun navigateToAuth(navController: NavController) {
         navController.navigateWithClearStack(R.id.authFragment)
     }
+
+    override fun navigateToHelp(navController: NavController) {
+        navController.navigateWithClearStack(R.id.helpFragment)
+    }
+
+    override fun navigateToServiceUnavailable(navController: NavController) {
+        navController.navigateWithClearStack(R.id.serviceUnavailableFragment)
+    }
+
+    override fun navigateToLanguage(navController: NavController) {
+        navController.navigateWithClearStack(R.id.languageFragment)
+    }
+
+    override fun navigateToSpecialOffer(navController: NavController) {
+        navController.navigateWithClearStack(R.id.specialOfferFragment)
+    }
 }
 
-private fun NavController.navigateWithClearStack(destinationId: Int) {
+private fun NavController.navigateWithClearStack(
+    destinationId: Int,
+    bundle: Bundle? = null
+) {
     val navOptions = navOptions {
         launchSingleTop = true
         popUpTo(currentDestination!!.id) {
             inclusive = true
         }
+        anim {
+            enter = R.anim.slide_in_right
+            exit = R.anim.slide_out_left
+            popEnter = R.anim.slide_in_left
+            popExit = R.anim.slide_out_right
+        }
     }
-    navigate(destinationId, null, navOptions)
+    navigate(destinationId, bundle, navOptions)
+}
+
+private fun NavController.navigateWithAnim(
+    destinationId: Int,
+    bundle: Bundle? = null
+) {
+    val navOptions = navOptions {
+        anim {
+            enter = R.anim.slide_in_right
+            exit = R.anim.slide_out_left
+            popEnter = R.anim.slide_in_left
+            popExit = R.anim.slide_out_right
+        }
+    }
+    navigate(destinationId, bundle, navOptions)
 }

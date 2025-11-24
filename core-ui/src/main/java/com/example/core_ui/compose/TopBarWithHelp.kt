@@ -33,7 +33,7 @@ fun TopBarWithHelp(
                 Icon(
                     painter = painterResource(R.drawable.ic_help),
                     tint = AppTheme.colors.iconSecondary,
-                    contentDescription = "Помощь"
+                    contentDescription = null
                 )
             }
         },

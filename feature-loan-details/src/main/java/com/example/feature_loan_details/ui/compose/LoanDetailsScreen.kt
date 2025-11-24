@@ -20,12 +20,16 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.core_loans.presentation.LoanUiModel
+import com.example.core_ui.compose.AppBottomNavBar
+import com.example.core_ui.compose.BottomNavBarDestination
 import com.example.core_ui.compose.LoadingScreen
 import com.example.core_ui.compose.TopBarWithBack
 import com.example.core_ui.theme.AppTheme
+import com.example.feature_loan_details.R
 import com.example.feature_loan_details.presentation.LoanDetailsState
 import com.example.feature_loan_details.presentation.LoanDetailsViewModel
 
@@ -34,6 +38,8 @@ import com.example.feature_loan_details.presentation.LoanDetailsViewModel
 fun LoanDetailsScreen(
     viewModel: LoanDetailsViewModel,
     onNavigateBack: () -> Unit,
+    onNavigateToHome: () -> Unit,
+    onNavigateToMenu: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -42,8 +48,15 @@ fun LoanDetailsScreen(
     Scaffold(
         topBar = {
             TopBarWithBack(
-                title = "№ ${viewModel.loanId}",
+                title = stringResource(R.string.top_bar_title, viewModel.loanId.toString()),
                 onBackClick = onNavigateBack,
+            )
+        },
+        bottomBar = {
+            AppBottomNavBar(
+                currentRoute = BottomNavBarDestination.Menu,
+                onHomeClick = { onNavigateToHome() },
+                onMenuClick = { onNavigateToMenu() }
             )
         },
         snackbarHost = { SnackbarHost(snackbarHostState) },
@@ -73,8 +86,8 @@ private fun LoanDetailsContent(
     modifier: Modifier = Modifier
 ) {
     when (state) {
-        LoanDetailsState.Initial -> Unit
-        LoanDetailsState.Loading -> LoadingScreen(modifier = modifier)
+        LoanDetailsState.Initial    -> Unit
+        LoanDetailsState.Loading    -> LoadingScreen(modifier = modifier)
         is LoanDetailsState.Content -> {
             Column(modifier = modifier.padding(16.dp)) {
                 val loan = state.loan
@@ -106,11 +119,10 @@ private fun LoanStatusInfo(
         colors = CardDefaults.cardColors(
             containerColor = AppTheme.colors.backgroundPrimary
         ),
-        modifier = modifier
-            .fillMaxWidth()
+        modifier = modifier.fillMaxWidth()
     ) {
         LoanDetailRow(
-            label = "Статус",
+            label = stringResource(R.string.loan_detail_row_state_label),
             value = loan.state,
             modifier = Modifier.padding(16.dp)
         )
@@ -131,28 +143,28 @@ private fun LoanParametersInfo(
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             LoanDetailRow(
-                label = "Номер займа",
-                value = "№ ${loan.id}"
+                label = stringResource(R.string.loan_detail_row_id_label),
+                value = stringResource(R.string.loan_detail_row_id_value, loan.id)
             )
 
             LoanDetailRow(
-                label = "Дата оформления",
+                label = stringResource(R.string.loan_detail_row_date_label),
                 value = loan.fullDate
             )
 
             LoanDetailRow(
-                label = "Период (дней)",
+                label = stringResource(R.string.loan_detail_row_period_label),
                 value = loan.period
             )
 
             LoanDetailRow(
-                label = "Процент",
-                value = "${loan.percent} %"
+                label = stringResource(R.string.loan_detail_row_percent_label),
+                value = stringResource(R.string.loan_detail_row_percent_value, loan.percent)
             )
 
             LoanDetailRow(
-                label = "Сумма",
-                value = "${loan.amount} ₽"
+                label = stringResource(R.string.loan_detail_row_amount_label),
+                value = stringResource(R.string.loan_detail_row_amount_value, loan.amount)
             )
         }
     }
@@ -172,18 +184,21 @@ private fun LoanContactInfo(
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             LoanDetailRow(
-                label = "Имя",
+                label = stringResource(R.string.loan_detail_row_first_name_label),
                 value = loan.firstName,
             )
 
             LoanDetailRow(
-                label = "Фамилия",
+                label = stringResource(R.string.loan_detail_row_last_name_label),
                 value = loan.lastName,
             )
 
             LoanDetailRow(
-                label = "Номер",
-                value = "+ ${loan.phoneNumber}",
+                label = stringResource(R.string.loan_detail_row_phone_number_label),
+                value = stringResource(
+                    R.string.loan_detail_row_phone_number_value,
+                    loan.phoneNumber
+                ),
             )
         }
     }
@@ -202,7 +217,7 @@ private fun LoanDetailRow(
     ) {
         Text(
             text = label,
-            style = MaterialTheme.typography.labelSmall,
+            style = MaterialTheme.typography.bodyMedium,
             color = AppTheme.colors.fontSecondary
         )
 

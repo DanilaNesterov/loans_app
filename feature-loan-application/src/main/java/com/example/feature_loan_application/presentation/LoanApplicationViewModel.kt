@@ -50,11 +50,11 @@ class LoanApplicationViewModel @Inject constructor(
 
     fun onEvent(event: LoanApplicationEvent) {
         when (event) {
-            is LoanApplicationEvent.FirstNameChanged   -> onFormChanged { it.copy(firstName = event.firstName) }
+            is LoanApplicationEvent.FirstNameChanged   -> onFirstNameChanged(event.firstName)
 
-            is LoanApplicationEvent.LastNameChanged    -> onFormChanged { it.copy(lastName = event.lastName) }
+            is LoanApplicationEvent.LastNameChanged    -> onLastNameChanged(event.lastName)
 
-            is LoanApplicationEvent.PhoneNumberChanged -> onFormChanged { it.copy(phoneNumber = event.phoneNumber) }
+            is LoanApplicationEvent.PhoneNumberChanged -> onPhoneNumberChanged(event.phoneNumber)
 
             is LoanApplicationEvent.ApplyLoanClicked   -> applyLoanClicked()
 
@@ -73,11 +73,34 @@ class LoanApplicationViewModel @Inject constructor(
         _state.value = LoanApplicationState.Content(loanRequest)
     }
 
-    private fun onFormChanged(update: (LoanRequest) -> LoanRequest) {
+    private fun onFirstNameChanged(firstName: String) {
         val currentState = _state.value
         if (currentState !is LoanApplicationState.Content) return
 
-        _state.value = LoanApplicationState.Content(update(currentState.loanRequest))
+        _state.value = currentState.copy(
+            loanRequest = currentState.loanRequest.copy(firstName = firstName),
+            firstNameError = null
+        )
+    }
+
+    private fun onLastNameChanged(lastName: String) {
+        val currentState = _state.value
+        if (currentState !is LoanApplicationState.Content) return
+
+        _state.value = currentState.copy(
+            loanRequest = currentState.loanRequest.copy(lastName = lastName),
+            lastNameError = null
+        )
+    }
+
+    private fun onPhoneNumberChanged(phoneNumber: String) {
+        val currentState = _state.value
+        if (currentState !is LoanApplicationState.Content) return
+
+        _state.value = currentState.copy(
+            loanRequest = currentState.loanRequest.copy(phoneNumber = phoneNumber),
+            phoneNumberError = null
+        )
     }
 
     private fun applyLoanClicked() {
@@ -85,6 +108,11 @@ class LoanApplicationViewModel @Inject constructor(
         if (currentState !is LoanApplicationState.Content) return
 
         val currentRequest = currentState.loanRequest
+
+        val formattedRequest = currentRequest.copy(
+            firstName = currentRequest.firstName.replaceFirstChar { it.uppercaseChar() },
+            lastName = currentRequest.lastName.replaceFirstChar { it.uppercaseChar() }
+        )
 
         val firstNameResult = validateFirstNameUseCase(currentRequest.firstName)
         val lastNameResult = validateLastNameUseCase(currentRequest.lastName)
@@ -107,11 +135,11 @@ class LoanApplicationViewModel @Inject constructor(
         viewModelScope.launch(coroutineExceptionHandler + Dispatchers.IO) {
             _state.value = LoanApplicationState.Loading
 
-            createLoanRequestUseCase(currentRequest)
+            createLoanRequestUseCase(formattedRequest)
 
             _effects.emit(LoanApplicationEffect.NavigateToLoanRegisteredScreen)
 
-            _state.value = LoanApplicationState.Content(currentRequest)
+            _state.value = LoanApplicationState.Content(formattedRequest)
         }
     }
 }

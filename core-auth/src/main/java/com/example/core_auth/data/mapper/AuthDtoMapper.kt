@@ -6,12 +6,6 @@ import javax.inject.Inject
 
 class AuthDtoMapper @Inject constructor() {
 
-    fun toModel(authRequestDto: AuthRequestDto): Auth =
-        Auth(
-            name = authRequestDto.name,
-            password = authRequestDto.password
-        )
-
     fun toDto(auth: Auth): AuthRequestDto =
         AuthRequestDto(
             name = auth.name,

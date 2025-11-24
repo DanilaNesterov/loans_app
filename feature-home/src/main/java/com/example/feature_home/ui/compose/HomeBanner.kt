@@ -11,10 +11,12 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.core_ui.theme.AppTheme
 import com.example.core_ui.theme.NesterovHomeworkTheme
+import com.example.feature_home.R
 
 @Composable
 fun HomeBanner(
@@ -32,7 +34,7 @@ fun HomeBanner(
             .padding(horizontal = 16.dp, vertical = 28.dp)
         ) {
             Text(
-                text = "Получите займ\nв 2 клика",
+                text = stringResource(R.string.home_banner_title),
                 style = MaterialTheme.typography.headlineMedium,
                 color = AppTheme.colors.fontPrimary
             )
@@ -40,7 +42,7 @@ fun HomeBanner(
             Spacer(Modifier.height(8.dp))
 
             Text(
-                text = "Деньги наличными\nна любые цели",
+                text = stringResource(R.string.home_banner_text),
                 style = MaterialTheme.typography.bodyMedium,
                 color = AppTheme.colors.fontPrimary
             )

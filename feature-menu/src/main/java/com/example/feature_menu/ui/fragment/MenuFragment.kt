@@ -47,13 +47,30 @@ class MenuFragment : Fragment() {
                 NesterovHomeworkTheme {
                     MenuScreen(
                         viewModel = viewModel,
-                        onNavigateToLoanHistory = { router.navigateToLoanHistory(navController) },
-                        onNavigateToSpecialOffer = { },
-                        onNavigateToBankBranch = { },
-                        onNavigateToHelp = { },
-                        onNavigateToLanguage = { },
-                        onNavigateToAuth = { router.navigateToAuth(navController) },
-                        onNavigateToOnboarding = { router.navigateToOnboarding(navController) },
+                        onNavigateToLoanHistory = {
+                            router.navigateToLoanHistory(navController)
+                        },
+                        onNavigateToSpecialOffer = {
+                            router.navigateToSpecialOffer(navController)
+                        },
+                        onNavigateToBankBranch = {
+                            router.navigateToServiceUnavailable(navController)
+                        },
+                        onNavigateToHelp = {
+                            router.navigateToHelp(navController)
+                        },
+                        onNavigateToLanguage = {
+                            router.navigateToLanguage(navController)
+                        },
+                        onNavigateToAuth = {
+                            router.navigateToAuth(navController)
+                        },
+                        onNavigateToOnboarding = {
+                            router.navigateToOnboarding(navController)
+                        },
+                        onNavigateToHome = {
+                            router.navigateToHome(navController)
+                        },
                         modifier = Modifier.fillMaxSize()
                     )
                 }

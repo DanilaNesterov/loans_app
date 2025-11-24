@@ -13,9 +13,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.core_loans.presentation.LoanUiModel
+import com.example.core_ui.R
 import com.example.core_ui.theme.AppTheme
 import com.example.core_ui.theme.NesterovHomeworkTheme
 
@@ -34,7 +36,6 @@ fun LoanList(
                     .clickable { onLoanClick(loan) }
             )
         }
-
     }
 }
 
@@ -51,7 +52,7 @@ private fun LoanItem(
             horizontalAlignment = Alignment.Start
         ) {
             Text(
-                text = "№ ${loan.id}",
+                text = stringResource(R.string.loan_list_item_id, loan.id),
                 style = MaterialTheme.typography.bodyLarge,
                 color = AppTheme.colors.fontPrimary
             )
@@ -66,7 +67,7 @@ private fun LoanItem(
             horizontalAlignment = Alignment.End
         ) {
             Text(
-                text = "${loan.amount} ₽",
+                text = stringResource(R.string.laon_list_item_amount, loan.amount),
                 style = MaterialTheme.typography.bodyLarge,
                 color = AppTheme.colors.fontPrimary
             )
