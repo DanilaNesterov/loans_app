@@ -48,7 +48,7 @@ fun LoanDetailsScreen(
     Scaffold(
         topBar = {
             TopBarWithBack(
-                title = stringResource(R.string.top_bar_title, viewModel.loanId.toString()),
+                title = stringResource(R.string.loan_details_top_bar_title, viewModel.loanId.toString()),
                 onBackClick = onNavigateBack,
             )
         },

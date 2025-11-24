@@ -54,7 +54,7 @@ fun LoanHistoryScreen(
     Scaffold(
         topBar = {
             TopBarWithBack(
-                title = stringResource(R.string.top_bar_title),
+                title = stringResource(R.string.loan_history_top_bar_title),
                 onBackClick = onNavigateToBack
             )
         },
