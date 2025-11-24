@@ -16,7 +16,7 @@ class AppRouterImpl : AppRouter {
     }
 
     override fun navigateToMenu(navController: NavController) {
-        navController.navigateWithClearStack(R.id.menuFragment)
+        navController.navigateWithAnim(R.id.menuFragment)
     }
 
     override fun navigateToOnboarding(navController: NavController) {
