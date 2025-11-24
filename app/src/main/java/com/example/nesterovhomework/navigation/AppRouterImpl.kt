@@ -53,19 +53,19 @@ class AppRouterImpl : AppRouter {
     }
 
     override fun navigateToHelp(navController: NavController) {
-        navController.navigateWithClearStack(R.id.helpFragment)
+        navController.navigateWithAnim(R.id.helpFragment)
     }
 
     override fun navigateToServiceUnavailable(navController: NavController) {
-        navController.navigateWithClearStack(R.id.serviceUnavailableFragment)
+        navController.navigateWithAnim(R.id.serviceUnavailableFragment)
     }
 
     override fun navigateToLanguage(navController: NavController) {
-        navController.navigateWithClearStack(R.id.languageFragment)
+        navController.navigateWithAnim(R.id.languageFragment)
     }
 
     override fun navigateToSpecialOffer(navController: NavController) {
-        navController.navigateWithClearStack(R.id.specialOfferFragment)
+        navController.navigateWithAnim(R.id.specialOfferFragment)
     }
 }
 
