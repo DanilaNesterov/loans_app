@@ -10,7 +10,7 @@ sealed interface AuthEvent {
 
     data class ConfirmPasswordChanged(val confirmPassword: String) : AuthEvent
 
-    data class PasswordVisibilityChanged(val visible: Boolean) : AuthEvent
+    data class PasswordVisibilityChanged(val isVisible: Boolean) : AuthEvent
 
     data object LoginClicked : AuthEvent
 
