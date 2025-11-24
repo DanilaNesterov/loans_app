@@ -3,13 +3,13 @@
 **ШИФТ-Займы** - мобильное приложение для оформления займов.
 
 ## Скриншоты экранов
-![Регистрация и авторизация](screens/auth.png)  
-![Обучающая инструкция](screens/onboarding.png)  
-![Главный экран](screens/home.png)  
-![Создание заявки](screens/loan_application.png)  
-![История займов](screens/loan_history.png)  
-![Детали займа](screens/loan_details.png)  
-![Меню](screens/menu.png)
+- [Регистрация и авторизация](screens/auth.png)
+- [Обучающая инструкция](screens/onboarding.png)
+- [Главный экран](screens/home.png)
+- [Создание заявки](screens/loan_application.png)
+- [История займов](screens/loan_history.png)
+- [Детали займа](screens/loan_details.png)
+- [Меню](screens/menu.png)
 
 ## Основные возможности
 
